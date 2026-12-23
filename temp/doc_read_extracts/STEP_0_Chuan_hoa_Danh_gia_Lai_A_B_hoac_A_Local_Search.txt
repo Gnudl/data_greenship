@@ -1,0 +1,592 @@
+word/document.xml
+SỔ TAY PHƯƠNG PHÁP NGHIÊN CỨU 
+STEP 0ĐÁNH GIÁ VÀ LỰA CHỌNPHƯƠNG PHÁP LAI
+A–B (hai metaheuristic)  |  A–L (metaheuristic + local search)
+Quy trình ra quyết định dựa trên lý thuyết cơ chế tìm kiếm, thực nghiệm công bằng, tính bổ trợ và bằng chứng thống kê.
+Áp dụng cho tối ưu liên tục, nhị phân, tổ hợp, bài toán có ràng buộc hoặc đa mục tiêu; những chỉ số chuyên ngành được cấu hình riêng ở từng nghiên cứu.
+CÂU HỎI CỦA HỘI ĐỒNG  “Tại sao chọn đúng hai thuật toán A–B, hoặc vì sao chọn A và local search L, chứ không chọn một tổ hợp khác?”
+Tài liệu này yêu cầu nhóm trả lời bằng ba tầng bằng chứng: (1) sự phù hợp cơ chế với đặc điểm bài toán; (2) hiệu quả đóng góp riêng và tính bổ trợ; (3) giá trị gia tăng sau khi tính công bằng ngân sách và chi phí.
+Thuộc tính
+Nội dung điền trước khi bắt đầu
+Tên đề tài / mã nhóm
+Nghiên cứu thuật toán lai Crayfish–RIME cho bài toán tối ưu lộ trình hàng hải thích ứng thời tiết nhằm giảm tiêu hao nhiên liệu và phát thải CO₂.
+Loại lai
+☑ A–B: Hai metaheuristic     ☐ A–L: Metaheuristic + Local Search
+Thuật toán A
+Crayfish Optimization Algorithm (COA) , 2023:
+- Đề xuất bởi Heming Jia, Honghua Rao, Changsheng Wen và Seyedali Mirjalili.
+- COA mô phỏng các hành vi tránh nóng, cạnh tranh hang và kiếm ăn của tôm hùm đất để cân bằng quá trình khám phá và khai thác nghiệm.
+- Repository: https://github.com/rao12138/COA-s-code
+Thuật toán B hoặc Local Search L
+RIME: A Physics-Based Optimization, 2023:
+- Đề xuất bởi Hang Su, Dong Zhao, Ali Asghar Heidari và cộng sự.
+- RIME mô phỏng quá trình hình thành băng sương, sử dụng cơ chế soft-rime và hard-rime để thực hiện khám phá và khai thác nghiệm.
+- Repository: https://github.com/aliasgharheidaricom/RIME-A-physics-based-optimization
+Bài toán & dữ liệu
+- Tối ưu lộ trình hàng hải thích ứng thời tiết nhằm giảm nhiên liệu và CO₂.
+- Dữ liệu gồm: gió, sóng, dòng chảy, bản đồ biển–đất liền và thông số tàu.
+Trưởng nhóm / người đánh giá
+- Nhóm trưởng: Đặng Long Ngũ
+- GVHD: Nguyễn Hải Yến
+Ngày chốt protocol
+15/ 10/2026
+Nguyên tắc: GIỮ một phương pháp vì bằng chứng, không vì tên thuật toán mới, phép ẩn dụ hấp dẫn hoặc một lần chạy có fitness thấp nhất.
+Mục lục triển khai
+Mục
+Nội dung / sản phẩm
+1–2
+Mục tiêu STEP 0, sơ tuyển và câu hỏi nghiên cứu
+3–4
+Chuẩn hóa bài toán, lý thuyết toán tử và tiêu chuẩn bổ trợ
+5
+Thực nghiệm cho phương án A–B
+6
+Thực nghiệm cho phương án A–L
+7–8
+Protocol benchmark, thống kê và bằng chứng cơ chế
+9
+Cổng quyết định: GIỮ / ĐIỀU CHỈNH / LOẠI
+10–12
+Các STEP công việc, mẫu dữ liệu và báo cáo điền sẵn
+13–15
+Mẫu trả lời hội đồng, checklist, lưu trữ và tài liệu tham khảo
+1. Kết quả phải có sau STEP 0
+01 phiếu thiết kế: bài toán, A, B/L, lý do dự kiến và các giả thuyết có thể bác bỏ.
+Bản đối chiếu nguồn gốc, công thức cập nhật, code và giấy phép của A, B/L; kiểm chứng cài đặt độc lập.
+01 protocol cố định (benchmark, seed, ngân sách, tuning, stopping criteria) trước khi chạy kết quả chính.
+Bộ mã chạy thí nghiệm, log chi tiết, bảng raw + summary, 3–5 biểu đồ và phép kiểm định.
+01 biên bản lựa chọn: GIỮ / ĐIỀU CHỈNH / LOẠI hoặc CHƯA ĐỦ BẰNG CHỨNG, kèm lý do.
+01 trang lập luận sẵn dùng cho luận văn, bài báo, bảo vệ đề cương hoặc hội đồng.
+1.1. Ba tầng tiêu chí
+Tầng
+Câu hỏi
+Bằng chứng
+Tầng I – Hợp lý
+Hai thành phần có cơ chế đủ rõ, hợp bài toán và ít trùng vai trò không?
+Update rule, độ phù hợp biểu diễn nghiệm, literature matrix, giả thuyết.
+Tầng II – Có lợi
+Lai có cải thiện so với từng thành phần và baseline mạnh không?
+Đồ thị hội tụ, chất lượng nghiệm, chi phí, ablation.
+Tầng III – Đáng dùng
+Lợi ích có bền vững, tái lập và đủ lớn so với độ phức tạp gia tăng không?
+Hold-out test, effect size, kiểm tra độ ổn định, thời gian và năng lực mở rộng.
+2. Sơ tuyển phương án trước khi lập trình
+2.1. Ma trận tài liệu liên quan 
+Tìm tài liệu công bố gốc của A, B/L, ít nhất 5–10 nghiên cứu gần với bài toán đang giải và các kết hợp tương tự đã công bố. Không được khẳng định “chưa ai lai cặp này” chỉ dựa trên một lượt tìm kiếm.
+Nguồn
+Cơ chế chính
+Ưu / hạn chế
+Code gốc?
+Khác với đề xuất
+A: ______
+________
+________
+________
+________
+B hoặc L: ____
+________
+________
+________
+________
+Prior work #1
+________
+________
+________
+________
+Prior work #2
+________
+________
+________
+________
+Prior work #3
+________
+________
+________
+________
+2.2. Sáu câu hỏi sơ tuyển
+☐  A và B/L có đầu vào, đầu ra và điều kiện ràng buộc tương thích hoặc có cách ghép minh bạch không?
+☐  Vai trò của từng thành phần có khác nhau ở mức hành vi tìm kiếm, chứ không chỉ khác phép ẩn dụ không?
+☐  Có thể gọi riêng A và riêng B/L để làm ablation, đo contribution và ngân sách không?
+☐  Có thể cài đặt đáng tin cậy dựa trên công thức/pseudocode gốc hoặc mã kiểm chứng được không?
+☐  Chi phí ghép có tương xứng với nguồn lực, và có baseline đơn giản cạnh tranh không?
+☐  Bài toán và kịch bản có đủ độ khó để thấy khác biệt, nhưng vẫn đo được chất lượng nghiệm không?
+CỔNG SƠ TUYỂN  Nếu không mô tả được vai trò riêng của A và B/L, hoặc không thể triển khai độc lập để đối chứng, hãy tạm dừng. Một cặp có thể hợp lý về lý thuyết nhưng vẫn bị loại sau pilot.
+3. Chuẩn hóa bài toán, thước đo và tính đúng
+3.1. Đặc tả tối ưu dùng chung
+Định nghĩa x ∈ Ω là nghiệm; f(x) là hàm mục tiêu; c(x) biểu diễn vi phạm ràng buộc. Với bài toán tối đa hóa, đổi dấu hoặc dùng thứ tự so sánh tương ứng để mọi thuật toán tối ưu cùng một tiêu chí. Không để A/B dùng cách tính fitness khác nhau.
+Với bài toán có ràng buộc: ưu tiên nghiệm khả thi, sau đó so chất lượng nghiệm; khi cùng không khả thi so tổng mức vi phạm chuẩn hóa CV(x). Nếu dùng penalty thay thế, phải cố định hệ số và kiểm tra độ nhạy.
+Với bài toán đa mục tiêu: so tập nghiệm Pareto (HV, IGD+ nếu có tập tham chiếu tin cậy, feasibility và diversity), không thay bằng một tổng trọng số tùy ý rồi khẳng định chất lượng Pareto.
+3.2. Các chỉ số tối thiểu
+Nhóm
+Đơn mục tiêu
+Constrained / Multiobjective
+Chất lượng
+Best, median, IQR, mean, std, gap nếu biết tối ưu.
+Feasibility rate, CV; HV, IGD+ và spread nếu phù hợp.
+Hiệu quả
+Fitness evaluations, wall-clock, memory, time-to-target.
+Đếm cả sửa nghiệm, đánh giá ràng buộc, local search, mô hình surrogate.
+Độ ổn định
+Tỷ lệ đạt ngưỡng, xác suất thất bại, độ biến thiên qua seeds.
+Stability theo kích thước, độ chặt ràng buộc, độ khó instance.
+Giá trị bổ sung
+Ablation, operator gains, thời gian dành cho từng thành phần.
+Feasible-region coverage, repair burden, LS improvement per evaluation.
+3.3. Bài kiểm thử đúng trước khi chạy lớn
+Continuous: Sphere và Shifted Sphere, có 3–5 bước cập nhật được kiểm tra số học; kiểm tra bounds, không NaN/Inf.
+Binary/discrete: OneMax hoặc knapsack nhỏ, nghiệm mã hóa–giải mã chạy tay, kiểm tra neighbor và feasibility.
+Bài toán chuyên ngành: một instance nhỏ giải tay hoặc solver chính xác (brute force, MILP/CP-SAT khi phù hợp).
+Local Search L: kiểm tra neighborhood, điều kiện dừng, quy tắc chấp nhận; nếu L chỉ nhận move cải thiện, phải kiểm tra J không tăng sau accepted move.
+Tất cả các thuật toán cùng xử lý infeasible solutions, infeasible init, out-of-bounds và dữ liệu lỗi.
+4. Tại sao có thể bổ trợ?
+Mục tiêu phần này là đưa ra giả thuyết kiểm chứng được trước khi xem số liệu. Không mô tả “A giỏi exploration, B giỏi exploitation” như một khẩu hiệu nếu không có chỉ số đo.
+Khía cạnh
+A (điền)
+B/L (điền)
+Dấu hiệu kiểm chứng
+Cách sinh ứng viên
+__________
+__________
+Tỷ lệ nghiệm mới/unique offspring
+Phạm vi di chuyển
+__________
+__________
+Step size / Hamming distance
+Nguồn thông tin
+__________
+__________
+Global best, mean, neighbor, gradient...
+Hướng tìm kiếm
+__________
+__________
+Diversity / intensification gain
+Xử lý ràng buộc
+__________
+__________
+Feasibility, repair cost, CV
+Chi phí 1 lần gọi
+__________
+__________
+Eval calls, thời gian và bộ nhớ
+4.1. Ba giả thuyết phải viết trước
+H1 – Component fit: A và B/L đều hoạt động hợp lý, không thất bại do biểu diễn hay code.
+H2 – Incremental value: phương pháp phối hợp cải thiện một chỉ số quan trọng so với thành phần tốt nhất, sau khi giữ công bằng tài nguyên.
+H3 – Mechanistic complementarity: phân tích log có bằng chứng rằng mỗi thành phần thực sự đóng góp ở ít nhất một loại instance hoặc giai đoạn/điều kiện, và tác dụng không chỉ do nhiều phép đánh giá hơn.
+ĐIỀU KIỆN BÁC BỎ  Nếu B hoặc L hiếm khi tạo cải thiện hữu ích, hoặc toàn bộ lợi ích đến từ repair / decoder / tăng ngân sách, không đủ cơ sở để nói hai thành phần “bổ trợ nhau”.
+5. Protocol riêng cho LAI HAI METAHEURISTIC A–B
+5.1. Cách ghép phải mô tả rõ
+Kiểu lai
+Đặc điểm
+Rủi ro phải kiểm tra
+Sequential
+A tạo nghiệm, B tinh chỉnh / tiếp quản.
+Chênh số FE giữa hai pha; phụ thuộc thời điểm chuyển.
+Parallel / island
+A và B chạy song song, trao đổi nghiệm.
+Thời gian song song vs tổng CPU time; chi phí trao đổi.
+Operator-level
+Chọn toán tử A/B theo từng bước.
+Chi phí mỗi action khác nhau; phụ thuộc policy.
+Population-level
+Chia quần thể hoặc chuyển cá thể giữa A/B.
+Khởi tạo khác nhau; copy/population collapse.
+5.2. Bộ đối chứng tối thiểu cho A–B
+Mã
+Cấu hình
+Giải đáp điều gì?
+A
+A độc lập.
+A có đủ mạnh và cài đúng không?
+B
+B độc lập.
+B có thực sự hữu ích không?
+AB-F
+Hybrid lịch trình cố định, cách ghép đề xuất.
+Lai có cải thiện không?
+AB-R
+Trộn ngẫu nhiên nhưng cùng tỷ lệ hành động/FE.
+Lợi ích đến từ phối hợp hay lịch trình riêng?
+AB-Abl
+Hybrid bỏ pha/toán tử A (hoặc B), matching budget.
+Mỗi thành phần có đóng góp độc lập không?
+SOTA
+Baseline đơn giản mạnh và/hoặc state-of-the-art phù hợp bài toán.
+Đánh giá chất lượng ngoài nội bộ cặp thuật toán.
+Đối chứng “AB-Abl” phải giữ tổng ngân sách bằng cách tái phân bổ budget hợp lý cho thành phần còn lại; không chỉ tắt B khiến phương pháp bị mất một nửa số lần chạy. Nếu hai thành phần khác chi phí, so thêm wall-clock đồng mức.
+5.3. Công thức đo lợi ích của hybrid
+Với hàm mục tiêu đã quy về bài toán minimization, gọi J_A, J_B, J_AB là median trên cùng tập instance và cùng ngân sách. Lợi ích tương đối của AB so với thành phần tốt nhất:
+Gain_AB (%) = 100 × [min(J_A, J_B) − J_AB] / max(|min(J_A, J_B)|, τ); τ > 0 được công bố trước. Nếu mẫu số gần 0, ưu tiên chênh lệch tuyệt đối và xác suất đạt target.
+Thước đo này chỉ dùng minh họa tại từng instance khi J có cùng thang đo, không dùng trung bình gộp các instance khác thang đo khi chưa chuẩn hóa. Với nhiều bài toán, báo thắng/thua/hòa và độ chênh theo từng instance.
+6. Protocol riêng cho METAHEURISTIC + LOCAL SEARCH A–L
+6.1. Phải xác định rõ local search L
+Thuộc tính L
+Nội dung bắt buộc mô tả
+Neighborhood / move
+Định nghĩa N(x); loại move: swap, insert, inversion, coordinate perturbation, gradient step...
+Điều kiện khởi chạy
+Mỗi k bước, khi stagnation, chỉ khi feasible, sau mỗi cá thể, sau incumbent...
+Lựa chọn điểm bắt đầu
+Best-only, top-k, random member, newly feasible candidate...
+Chiến lược duyệt
+First improvement, best improvement, randomized, variable neighborhood...
+Acceptance / repair
+Chấp nhận tốt hơn, simulated annealing, trust region, bảo toàn feasibility...
+Budget và stopping
+Tối đa bao nhiêu neighbors, function calls, gradient calls, wall-clock.
+6.2. Bộ đối chứng tối thiểu cho A–L
+Mã
+Cấu hình
+Câu hỏi kiểm chứng
+A
+Metaheuristic A độc lập.
+A có đủ năng lực không?
+L-MS
+Multi-start L; cùng nguồn khởi tạo và tài nguyên, nếu L chạy độc lập hợp lệ.
+LS mạnh đến đâu nếu không có A?
+A+L
+Lai A–L với chính sách gọi L đề xuất.
+L cải thiện A bao nhiêu?
+A+R
+A + random neighbor/perturbation có cùng ngân sách.
+L tốt hơn chỉ thêm tìm kiếm ngẫu nhiên?
+A+L-lite
+A+L, giảm số bước hoặc tần suất gọi L.
+Lợi ích có biên, ngưỡng bão hòa hay không?
+SOTA
+Baseline chuyên ngành hoặc local search đơn giản cạnh tranh.
+Giá trị phương pháp so với lựa chọn khác.
+Nếu L không thể chạy độc lập vì chỉ hoạt động sau giai đoạn A, đánh dấu L-MS “không áp dụng” và thay bằng cùng L khởi từ một bộ nghiệm xây dựng hợp lệ. Giải thích công khai để tránh baseline bất công.
+6.3. Thước đo đóng góp Local Search
+Δ_L = J_A − J_(A+L), trên cùng instance và ngân sách. LS gain per cost = tổng độ cải thiện do các lời gọi L được chấp nhận / tổng chi phí các lời gọi L (FE hoặc giây), ghi rõ đơn vị.
+Báo thêm: LS invocation rate; successful-invocation rate; improvement distribution; accepted move count; fraction of budget used by L; số lần L tạo nghiệm tốt nhất mới. Nếu phương pháp không bảo đảm monotonic improvement thì log cả bước xấu có chủ đích và lý do acceptance.
+ĐIỂM PHÂN BIỆT A–L  Kết luận chọn L phải dựa vào hiệu quả tăng thêm của L trên A và lý do neighborhood phù hợp cấu trúc bài toán. Không đủ để nói “L giúp tránh local optimum” nếu không có log hoặc so với random neighbor có cùng ngân sách.
+7. Giao thức thực nghiệm dùng chung
+7.1. Thiết kế instance và tập phát triển / xác nhận
+Khuyến nghị tối thiểu 6 instance với nhiều độ khó/kích thước (ví dụ 2 dễ + 2 trung bình + 2 khó). Với benchmark tổng quát, chọn đa dạng cấu trúc (đa đỉnh/đơn đỉnh, liên tục/rời rạc, constrained/unconstrained nếu phù hợp). Với ứng dụng, dùng nhiều bộ dữ liệu và biến thể ràng buộc thực sự khác nhau.
+Tách development/tuning instances khỏi final confirmation instances; không chọn threshold, local-search intensity hoặc hybrid ratio sau khi xem kết quả test rồi công bố là thử nghiệm xác nhận. Nếu dữ liệu ít, ghi là exploratory và xác nhận ngoài tập sau.
+7.2. Thiết lập pilot và confirm
+Thành phần
+Pilot / Screening
+Confirmation
+Seeds
+10 lần / instance
+30 lần / instance nếu khả thi
+Instances
+≥6, đa dạng, có thể gồm instance phát triển
+Tập test khóa trước khi xác nhận, tránh điều chỉnh trên test
+Budget
+FE/calls giới hạn trước; log thời gian
+Equal FE và/hoặc equal-time; báo cả hai
+Tuning
+Sơ bộ, cùng nỗ lực cho mọi thuật toán
+Khóa hyperparameters trước test
+Hardware
+1 máy / môi trường cố định
+Ghi CPU, RAM, threads, compiler/Python, versions
+Termination
+Target / budget / timeout chung
+Ghi mọi timeout, infeasible, crash; không bỏ run lỗi
+7.3. Ngân sách công bằng là yêu cầu bắt buộc
+Cùng số lần đánh giá objective nếu chi phí tính fitness tương đương; đồng thời báo wall-clock time, memory và chi phí preprocessing.
+Nếu L dùng gradient/Jacobian, surrogate, solver, nhiều neighbors hoặc repair phức tạp: quy đổi không được tùy tiện 1 gradient call = 1 fitness call; log riêng từng loại oracle và so thêm same-time.
+Với thuật toán chạy song song: phân biệt wall-clock và tổng CPU time / số core sử dụng; không tuyên bố nhanh hơn chỉ do nhiều luồng hơn.
+Không ưu ái thuật toán đề xuất qua quần thể lớn hơn, initialization tốt hơn, tuning nhiều hơn hoặc dừng chạy muộn hơn.
+Thử nghiệm nên có đường cong best-known feasible objective theo cả FE và thời gian; target-based success rate/time-to-target thường bổ sung thông tin quan trọng.
+7.4. Tuning và kiểm soát sai lệch
+Tuning thông số A, B, hybrid ratio và LS intensity trong một ngân sách được cấp trước và tương đối công bằng. Có thể dùng grid/random search hoặc công cụ như irace. Ghi tổng số runs tuning; không chỉnh các phương pháp đối chứng bằng thông số mặc định trong khi dành nhiều công sức tuning cho hybrid.
+8. Phân tích số liệu và chứng minh tính bổ trợ
+8.1. Năm hình cần có trong báo cáo
+Hình 1 — đường hội tụ median best objective theo evaluations, kèm độ phân tán giữa các seeds.
+Hình 2 — đường hội tụ theo wall-clock; đánh giá chi phí thực sự của hybrid / LS.
+Hình 3 — box/violin plot kết quả từng instance; không chỉ đưa “best run”.
+Hình 4 — phân rã đóng góp operator (A–B) hoặc gain-per-invocation/LS cost (A–L).
+Hình 5 — hiệu ứng theo mức khó/kích thước/ràng buộc; thêm Pareto quality–time nếu có trade-off.
+8.2. Thống kê nên sử dụng
+Báo cáo median, IQR, bootstrap confidence interval và effect size. Với nhiều instances và nhiều thuật toán, có thể dùng Friedman + post-hoc phù hợp; với từng cặp theo instances, Wilcoxon signed-rank có thể phù hợp nếu giả định được kiểm tra. Seed-level runs trên một instance không được xem là nhiều bài toán độc lập để khẳng định khả năng tổng quát hóa.
+Sửa kiểm định nhiều cặp bằng Holm (khi phù hợp), công bố cả thống kê thực tế và chênh lệch có ý nghĩa ứng dụng. Nếu chỉ 10 seed trong pilot, xem p-value là thăm dò và không tuyên bố chiến thắng thống kê rộng.
+8.3. “Tính bổ trợ” phải quan sát được ở đâu?
+Loại phương án
+Dấu hiệu cần đo
+Giải thích không hợp lệ
+A–B
+Mỗi operator đóng góp improvement/novelty ở các giai đoạn hoặc instance; hybrid hơn thành phần tốt nhất dưới cùng budget.
+“A exploration, B exploitation” không kèm log.
+A–L
+L cải thiện các nghiệm do A cung cấp, tăng time-to-target/success hoặc quality; gain > control A+R.
+“LS thoát local optimum” không có kiểm thử control.
+Chung
+Ít nhất một phần lợi ích còn tồn tại sau fair tuning, ablation, held-out validation.
+Chỉ một lần chạy best hoặc cải thiện rất nhỏ nhưng chi phí rất lớn.
+9. Cổng quyết định – có chọn A–B hoặc A–L không?
+Cổng
+Điều kiện PASS
+Không đạt thì sao?
+G0. Nguồn & logic
+Paper/code xác thực; update rule và giả thuyết rõ, có tài liệu so sánh.
+TẠM DỪNG: bổ sung tài liệu hoặc thay thành phần.
+G1. Correctness
+Không sai feasibility/fitness, bounds; test nhỏ và tái lập được.
+KHÔNG CHỌN cho đến khi sửa lỗi và kiểm tra lại.
+G2. Fairness
+Cùng instance/seed/budget; tuning công bằng; log resource đầy đủ.
+Kết quả chưa đủ dùng để ra quyết định.
+G3. Quality
+Mức cải thiện trung vị ≥5% so với thành phần tốt nhất trên ≥60% instances test; hoặc lợi thế Pareto/feasibility rõ ràng.
+Phân tích lại value proposition hoặc điều chỉnh.
+G4. Contribution
+A–B: hai operator đóng góp đo được; A–L: L > A+random control và có gain-per-cost dương.
+Loại thành phần vô ích hoặc thay chính sách.
+G5. Efficiency
+Runtime thường ≤1,5× thành phần/baseline tốt nhất nếu quality chỉ cải thiện 5–10%; hoặc trade-off có ích đã công bố.
+Xem xét overhead, giảm LS, đổi hybrid.
+G6. Robustness
+Không thất bại nặng trên >20% instances; không suy giảm chất lượng >10% trên >20% instances nếu không có lý do rõ.
+Kiểm tra overfitting, độ khó và cơ chế.
+G7. Defensibility
+Có câu trả lời hội đồng 1 trang, prior art, bảng số liệu, giới hạn và điểm mới thật.
+Chưa đủ cơ sở viết đóng góp bài báo.
+9.1. Quy tắc ra quyết định
+Quyết định
+Điều kiện vận hành
+Hành động
+GIỮ
+G0,G1,G2,G7 đạt; G3,G4 có bằng chứng đủ; G5,G6 chấp nhận được.
+Chốt A–B/A–L, khóa thiết kế STEP 1 và tạo ablation nâng cao.
+ĐIỀU CHỈNH
+Các cổng bắt buộc đạt, nhưng chất lượng/bổ trợ/chi phí chưa đạt kỳ vọng.
+Sửa schedule, candidate selection, LS budget hoặc representation; pilot lại có versioning.
+LOẠI / THAY
+Sai bản chất cơ chế không sửa được, hoặc sau điều chỉnh vẫn kém baseline, chi phí quá cao và thiếu bổ trợ.
+Giữ benchmark, tìm B/L khác theo cùng tiêu chí; không cherry-pick.
+CHƯA ĐỦ BẰNG CHỨNG
+Thiếu test, 10 seed quá ít hoặc benchmark không phân biệt được.
+Không được viết “đã chứng minh vượt trội”; hoàn thiện test trước khi chọn.
+9.2. Bộ quy tắc chọn nhanh bằng câu hỏi “Nếu… thì…”
+Nếu A–B/A–L không vượt phương pháp thành phần tốt nhất trên đa số held-out instances → chưa đủ lý do chọn làm phương pháp chính.
+Nếu cải thiện chất lượng có thật nhưng time/energy tăng mạnh → chỉ GIỮ nếu bài toán thật ưu tiên chất lượng và trade-off được chứng minh bằng số liệu.
+Nếu một thành phần không mang lại đóng góp sau ablation → bỏ thành phần đó; không giữ chỉ vì có tên trong tiêu đề bài báo.
+Nếu cả A và B đều hoạt động tốt độc lập nhưng phối hợp kém → đánh giá giao diện ghép, lịch trình, đồng bộ biểu diễn; không vội kết luận hai thuật toán yếu.
+Nếu A+L tốt hơn A nhưng không vượt A+random perturbation có cùng ngân sách → local search chưa chứng minh được ưu thế cấu trúc.
+10. Quy trình 8 bước thực hiện STEP 0
+Bước
+Công việc bắt buộc
+Output / nghiệm thu
+0.1
+Đọc bài gốc, xác minh code/thuật toán, mô tả update/LS move bằng lời và công thức, làm 3 bước chạy tay.
+Algorithm verification sheet, chạy toy đúng.
+0.2
+Phân tích bài toán, không gian nghiệm, constraint, tính chất và giả thuyết bổ trợ.
+Problem & complementarity card.
+0.3
+Thiết kế runner chung, metric, test oracle và fixed seeds.
+1 pipeline có unit tests.
+0.4
+Cài A, B/L độc lập và baseline; thử nghiệm correctness.
+Base versions + logs.
+0.5
+Cài AB fixed/random hoặc A+L và control; tách chi phí.
+Ablation implementations.
+0.6
+Khóa dataset, tuning protocol, 6 instances, 10-seed pilot; định nghĩa tiêu chí chọn.
+Pre-registered STEP0 protocol.
+0.7
+Phân tích pilot; nếu đạt gate tiến hành xác nhận 30 seeds / held-out.
+Summary + 5 figures + tests.
+0.8
+Điền decision gates, viết 1 trang trả lời hội đồng, kết luận chọn/không.
+Biên bản STEP 0 có số liệu.
+11. Biểu mẫu báo cáo để nhóm điền
+11.1. Phiếu thông tin phương pháp
+Nội dung
+Biểu mẫu
+Problem / representation
+_________________________________________________________
+Candidate A
+Tên: __________  DOI/URL: __________________  code: ________
+Candidate B / L
+Tên: __________  DOI/URL: __________________  code: ________
+Lý do chọn A
+_________________________________________________________
+Lý do chọn B/L
+_________________________________________________________
+Điểm bổ trợ dự đoán
+_________________________________________________________
+Baseline mạnh nhất
+_________________________________________________________
+Giả thuyết có thể bác bỏ
+_________________________________________________________
+11.2. Bảng số liệu (mỗi instance hoặc nhóm instances)
+Phương pháp
+Median J ↓
+IQR
+Success % ↑
+Time ↓
+Feasibility ↑
+A
+______
+______
+______
+______
+______
+B hoặc L-MS
+______
+______
+______
+______
+______
+AB-F hoặc A+L
+______
+______
+______
+______
+______
+AB-R hoặc A+R
+______
+______
+______
+______
+______
+Baseline mạnh
+______
+______
+______
+______
+______
+11.3. Bảng đóng góp thành phần
+Chỉ số
+A / Không L
+B / Có L
+Kết luận
+Mức cải thiện / eval
+________
+________
+________
+Nghiệm mới / novelty
+________
+________
+________
+Hiệu quả theo giai đoạn
+________
+________
+________
+Tỷ lệ lỗi / repair
+________
+________
+________
+Wall-clock overhead
+________
+________
+________
+11.4. Báo cáo kết quả ngắn bắt buộc
+Trên ____ instances xác nhận và ____ seeds/instance, phương pháp ____ đạt median J = ____ so với A = ____ và B/L baseline = ____. Lợi ích (chênh tuyệt đối/tương đối) là ____, trong khi thời gian = ____ (tỷ lệ so baseline ____). Độ ổn định/success/feasibility là ____. Ablation cho thấy thành phần ____ đóng góp qua ____. Các giới hạn chưa xử lý gồm ____. Vì vậy nhóm đề xuất: _____.
+12. Mẫu một trang giải trình trước hội đồng
+MẪU 1 — KHI CHỌN A–B
+“Chúng tôi không chọn A–B chỉ dựa trên năm công bố. Về cơ chế, A phù hợp với [đặc tính 1 của bài toán] nhờ [toán tử]; B bổ sung [đặc tính 2] nhờ [toán tử]. Chúng tôi kiểm chứng bằng cùng bộ instances, cùng seed và ngân sách, so với A, B, random hybrid và baseline mạnh. Trong thực nghiệm xác nhận, AB cải thiện [metric] ____ so với thuật toán thành phần tốt nhất, với chi phí tăng ____%. Phân tích ablation cho thấy A đóng góp ____ và B đóng góp ____. Vì vậy việc kết hợp có cơ sở cả lý thuyết lẫn thực nghiệm. Chúng tôi không khẳng định AB luôn tốt hơn trên mọi bài toán; phạm vi áp dụng tốt nhất được xác định là ____.”
+MẪU 2 — KHI CHỌN A–L
+“Chúng tôi chọn A vì có khả năng tạo vùng nghiệm tốt trên [loại bài toán], nhưng phân tích convergence cho thấy hạn chế tại [dạng stagnation/cấu trúc nghiệm]. Local search L dùng neighborhood [____], tác động trực tiếp lên [đặc điểm cấu trúc]. So với A độc lập và A + random neighbor cùng ngân sách, A–L cải thiện [metric] ____ và cải thiện success/time-to-target ____. Local search chỉ chiếm ____% ngân sách nhưng tạo ____% số lần cải thiện nghiệm tốt nhất; kết quả ablation xác nhận [____]. Do đó L không chỉ làm tăng số evaluations mà tạo giá trị bổ sung có thể đo được.”
+MẪU 3 — NẾU KẾT QUẢ CHƯA ĐỦ TỐT
+“Kết quả pilot cho thấy phương án A–B/A–L hiện chưa tạo ra lợi ích đáng kể so với thành phần tốt nhất sau khi kiểm soát ngân sách [____]. Nhóm không giữ phương án này chỉ vì tính mới tên gọi; kế hoạch là [giảm overhead/đổi L/đổi B/điều chỉnh biểu diễn], sau đó chạy lại protocol xác nhận độc lập. Quyết định này giảm nguy cơ xây dựng một thuật toán lai thiếu cơ sở thực nghiệm.”
+12.1. Sáu câu hỏi phản biện khó và bằng chứng cần chuẩn bị
+Câu hỏi hội đồng
+Câu trả lời / số liệu phải có
+Vì sao không chọn thuật toán C thay B/L?
+Có shortlist tối thiểu 3 phương án, so cơ chế, công bố, code, pilot hoặc lý do sàng lọc rõ ràng.
+Hai thành phần bổ trợ thật hay cùng làm một việc?
+Bảng operator roles + log improvement / LS gain phân theo trạng thái.
+Có phải thắng vì nhiều thời gian hơn?
+Biểu đồ equal FE, equal-time và số gọi oracle.
+Đóng góp mới ở đâu nếu A/B/L đã có?
+Thay đổi thiết kế phối hợp, ràng buộc hoặc phân bổ ngân sách có novelty; không nhận tên lai là đóng góp duy nhất.
+Nếu bỏ B/L thì kết quả thế nào?
+Ablation bỏ một thành phần nhưng giữ nguyên ngân sách đánh giá.
+Nếu gặp dữ liệu khác có còn tốt?
+Held-out instances, hiệu ứng theo quy mô và báo trung thực trường hợp thất bại.
+13. Phiếu quyết định chính thức
+Cổng
+Đạt?
+Minh chứng / ghi chú
+G0 – Nguồn & logic
+☐ Có ☐ Không
+_____________________________
+G1 – Correctness
+☐ Có ☐ Không
+_____________________________
+G2 – Fair comparison
+☐ Có ☐ Không
+_____________________________
+G3 – Quality
+☐ Có ☐ Không
+_____________________________
+G4 – Contribution
+☐ Có ☐ Không
+_____________________________
+G5 – Efficiency
+☐ Có ☐ Không
+_____________________________
+G6 – Robustness
+☐ Có ☐ Không
+_____________________________
+G7 – Defensibility
+☐ Có ☐ Không
+_____________________________
+QUYẾT ĐỊNH:  ☐ GIỮ    ☐ ĐIỀU CHỈNH / THỬ LẠI    ☐ LOẠI / THAY    ☐ CHƯA ĐỦ BẰNG CHỨNG
+3 bằng chứng quyết định quan trọng nhất:
+1) __________________________________________________________________________________________
+2) __________________________________________________________________________________________
+3) __________________________________________________________________________________________
+Lý do không chọn các phương án thay thế: ___________________________________________________________
+Hướng STEP 1 tiếp theo: ________________________________________________________________________
+Người lập: _____________________  Người phản biện: _____________________  Ngày: ___/___/_____
+14. Checklist nghiệm thu & cấu trúc nộp bài
+☐  Có bản scan/link publication gốc, bảng công thức và minh chứng code của A và B/L.
+☐  Đã kiểm chứng tính đúng của từng thành phần trên toy benchmark và bài toán thực.
+☐  Có ít nhất 3 lựa chọn đầu vào được cân nhắc / loại trừ có lý do.
+☐  Đã nêu cơ chế bổ trợ dưới dạng giả thuyết đo được, không viết khẩu hiệu.
+☐  Đã thống nhất budget, seeds, instance splits, tuning, scoring trước confirm.
+☐  Đã có bản độc lập A; B hoặc L; hybrid; random/control; baseline mạnh.
+☐  Có thống kê quality, runtime, failure, feasibility và độ ổn định.
+☐  Có ablation và log contribution/gain của B hoặc L dưới cùng ngân sách.
+☐  Có trường hợp thất bại / giới hạn ứng dụng và phân tích nguyên nhân.
+☐  Có Phiếu G0–G7 và kết luận không phụ thuộc cảm tính.
+☐  Có mẫu giải trình 1 trang dùng số liệu thực, không sử dụng số minh họa.
+14.1. Cấu trúc thư mục đề nghị
+STEP0/  
+├─ 01_literature/ 
+├─ 02_problem_spec/ 
+├─ 03_src/  
+├─ 04_configs/ 
+├─ 05_results_raw/ 
+├─ 06_analysis/ 
+├─ 07_report/ 
+└─ 08_decision/
+Trong 05_results_raw lưu mỗi run riêng: timestamp, instance, seed, algorithm, hyperparameters, raw fitness, feasible/CV, evaluations, time, outcome, operator/LS log. Không chỉ lưu trung bình đã gộp.
+14.2. Mẫu thông tin tái lập tối thiểu
+protocol_version: STEP0_v1  |  scenario: A-B hoặc A-L  |  seed_list: [0,...,9]  |  eval_budget: ____  |  time_cap_s: ____  |  instance_ids: ____  |  code_commit: ____  |  environment: ____
+15. Ví dụ cách diễn giải số liệu 
+Cấu hình
+Median J ↓
+Median time (s) ↓
+Nhận xét
+A độc lập
+0,120
+30
+Đối chứng thành phần A
+B độc lập
+0,113
+34
+Đối chứng thành phần B
+AB hybrid
+0,100
+40
+J tốt hơn B 11,5%; time tăng 17,6% so B
+Random hybrid
+0,110
+39
+Hybrid lịch trình thiết kế có lợi hơn random
+Trong ví dụ giả định, cách diễn giải phù hợp là: “AB cải thiện chất lượng so với thành phần tốt nhất, nhưng phải kiểm tra thêm độ ổn định, mức đóng góp mỗi toán tử, baseline SOTA và held-out instances trước khi GIỮ.” Tuyệt đối không đưa bảng này vào phần Results của bài báo thật.
+word/footnotes.xml
+word/endnotes.xml
+word/header1.xml
+STEP 0  |  SCIENTIFIC ALGORITHM SELECTION · A–B / A–L
+word/footer1.xml
+Mẫu đánh giá chuẩn hóa  ·  18/10/2026   |   Trang 1

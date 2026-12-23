@@ -1,0 +1,275 @@
+word/document.xml
+NGHIÊN CỨU KHOA HỌC SINH VIÊN
+HƯỚNG DẪN THỰC HIỆN
+STEP 2  |  Dữ liệu • Biểu diễn lộ trình • Ràng buộc • Đánh giá
+Hướng dẫn theo từng nhiệm vụ, có đầu ra, kiểm thử và điều kiện chuyển bước.
+Đề tài
+Tối ưu lộ trình hàng hải xanh thích ứng thời tiết sử dụng thuật toán lai Crayfish–RIME
+Nhóm
+Hải Thần  |  03 sinh viên
+Văn bản
+HD-02  |  22/10/2026
+I. Kết quả đánh giá STEP 1 V2 và nguyên tắc triển khai
+KẾT LUẬN: CHUYỂN BƯỚC CÓ ĐIỀU KIỆNNhóm đã tiến bộ ở phần COA/RIME, đầu vào phát thải và phạm vi dữ liệu. Tuy nhiên còn: (i) chưa minh chứng truy cập được dữ liệu; (ii) vẫn gọi Rhumb Line là tuyến ngắn nhất; (iii) đề xuất code hybrid quá sớm.
+1. Những thông tin từ báo cáo STEP 1
+Nội dung
+Phương án nhóm đã ghi
+Quyết định cho STEP 2
+Kịch bản
+Hải Phòng → Cái Mép–Thị Vải
+Giữ làm kịch bản đích; có thể dựng mini-case ở đoạn biển nhỏ trước.
+Khoảng dữ liệu
+3–5 ngày trong 10/2024
+Chọn ngày/giờ UTC cụ thể; dữ liệu phải phủ đủ toàn bộ hành trình.
+Tàu mẫu
+Handysize Bulk Carrier 40.000 DWT
+Giữ làm nhãn tàu; chưa công nhận công suất/SFOC/vận tốc nếu thiếu nguồn hoặc bảng giả định.
+Nguồn
+ERA5, Copernicus Marine, Natural Earth…
+Bắt buộc tải mẫu, lưu metadata và xác nhận đọc được.
+Thuật toán
+COA, RIME, COA–RIME
+TẠM HOÃN: không code/benchmark thuật toán trong STEP 2.
+Baseline
+Rhumb Line = ngắn nhất
+Sửa: rhumb line giữ hướng; benchmark khả thi phải có định nghĩa riêng.
+2. Quy tắc triển khai không được bỏ qua
+Chỉ tối ưu SAU KHI hàm evaluate_route() có kết quả đúng, ổn định, kiểm thử được và giải thích được từng biến.
+Mọi kết quả nhiên liệu/CO₂ ở STEP 2 là ƯỚC TÍNH THEO MÔ HÌNH.
+Thời gian dữ liệu dùng UTC xuyên suốt; nếu giao diện dùng giờ Việt Nam (UTC+7) phải đổi rõ ràng.
+Không dùng giá trị 0 để thay dữ liệu thời tiết thiếu; phải báo missing/out-of-domain.
+Không dùng nhãn “tuyến tối ưu” khi chưa chạy tối ưu; ở STEP 2 chỉ có tuyến thử / tuyến tham chiếu.
+II. Mục tiêu, giới hạn và đầu ra bắt buộc
+Đầu vào: tuyến A–B, 2–4 waypoint, thời điểm xuất phát, thông số tàu giả định có nguồn, dữ liệu thời tiết và bản đồ biển. Đầu ra: tuyến hợp lệ hay không, quãng đường (nm), thời gian (h), nhiên liệu (tấn), CO₂ (tấn), mức vi phạm và điểm đánh giá có giải thích.
+route + departure_utc + ship + weather + coastline
+                  │
+                  ▼
+   geometry → segment sampling → weather lookup
+                  │
+                  ▼
+ constraints → travel time → fuel → CO₂ → score
+                  │
+                  ▼
+     evaluate_route(...) → result dictionary
+ĐÍCH CUỐI STEP 2Có thể đưa vào 03 tuyến do người viết bằng tay: 01 tuyến hợp lệ, 01 tuyến vi phạm đất/vùng cấm, 01 tuyến bị ảnh hưởng thời tiết; chương trình trả về kết quả nhất quán và có test tự động.
+III. Lộ trình thực hiện – 9 nhiệm vụ theo thứ tự
+Nhiệm vụ 2.0 – Khóa kịch bản và hợp đồng dữ liệu
+1.  Chốt 01 tuyến chính Hải Phòng → Cái Mép–Thị Vải; bổ sung 01 mini-case ngoài khơi ít đảo để gỡ lỗi trước.
+2.  Chốt 01 ngày/giờ xuất phát cụ thể trong tháng 10/2024; giữ 3–5 ngày dữ liệu nhưng phải kiểm tra ETA dự kiến và bổ sung khoảng đệm phù hợp.
+3.  Chốt WGS84 (EPSG:4326) lưu theo (lat, lon) hoặc (lon, lat) có ghi rõ; bên trong các thư viện dùng đúng thứ tự được yêu cầu.
+4.  Chốt dữ liệu tối thiểu: (a) land polygons, (b) gió u10/v10, (c) sóng Hs. Dòng chảy uo/vo được bổ sung nếu lấy được dữ liệu đồng bộ.
+5.  Chốt 01 bảng thông số tàu với nguồn hoặc ghi “tham số giả định của mô hình” (speed_through_water, service_power, SFOC, fuel_type, emission_factor).
+Sản phẩm: scenario.yaml / scenario.json; bảng 1 trang liệt kê lựa chọn, đơn vị, nguồn, ngày quyết định.
+Nhiệm vụ 2.1 – Tải thử dữ liệu thật và lưu bằng chứng
+1.  Tạo tài khoản truy cập theo yêu cầu nhà cung cấp; đọc metadata dataset trước khi chọn product/dataset ID. Không chép ID từ bài hướng dẫn nếu chưa kiểm tra còn tồn tại.
+2.  Thử tải 01 vùng nhỏ + 24–72 giờ dữ liệu (thay vì cả Biển Đông); đặt rõ bounding box bao phủ tuyến và kiểm tra các đảo/bờ cần tránh.
+3.  Mở NetCDF bằng xarray, in tên chiều (time, latitude, longitude…), tên biến, đơn vị, thời điểm đầu/cuối và tỷ lệ ô thiếu.
+4.  Tải polygon land Natural Earth; vẽ biên đất/biển cùng hai cảng, và lưu ảnh minh chứng.
+5.  Lưu tên sản phẩm, phiên bản, source URL, thời gian tải, phạm vi địa lý/thời gian, license/điều kiện dùng. Nếu nguồn không lấy được → ghi blocker và nguồn thay thế có chứng cứ.
+# Chỉ là ví dụ ĐỌC file đã tải về (không phải mã tải dataset)
+import xarray as xr
+ds = xr.open_dataset("data/raw/weather_sample.nc")
+print(ds.dims, list(ds.data_vars))
+for name in ds.data_vars:
+    print(name, ds[name].attrs.get("units", "UNKNOWN"))
+Sản phẩm: data/raw/*.nc hoặc *.grib, data/land/*.geojson, data/source_register.csv, screenshots/2_1_*.png.
+Nhiệm vụ 2.2 – Chuẩn hóa dữ liệu và kiểm tra chất lượng
+1.  Chuyển tất cả thời điểm về UTC; sắp xếp time, lat, lon tăng/giảm nhất quán; bảo đảm giá trị kinh/vĩ độ nằm trong domain.
+2.  Quy đổi biến đầu vào về SI: tốc độ gió/dòng chảy (m/s), độ cao sóng (m); ghi unit gốc và unit sau chuẩn hóa. Khi báo cáo tốc độ tàu dùng knot và khoảng cách nm.
+3.  Xử lý dữ liệu thiếu: tạo mask missing, phân biệt ô đất với NaN ngoài miền; tuyệt đối không fill(0) mặc định.
+4.  Tạo hàm weather_at(lat, lon, time_utc) trả một dict có các biến thời tiết và flag valid/source. Bắt đầu nearest neighbor để kiểm thử, sau đó cân nhắc nội suy không gian–thời gian.
+5.  Tạo ít nhất 02 bảng thống kê: số bản ghi, khoảng giá trị min/max, số ô thiếu, độ phủ thời gian/không gian.
+weather_at(lat, lon, time_utc) -> {
+  "wave_hs_m": float | None,
+  "wind_u_mps": float | None, "wind_v_mps": float | None,
+  "current_u_mps": float | None, "current_v_mps": float | None,
+  "valid": bool, "note": str
+}
+Điểm kiểm tra: chọn 03 (tọa độ, thời điểm) rồi đối chiếu trị đọc được với dữ liệu gốc bằng mắt hoặc một truy vấn độc lập.
+Nhiệm vụ 2.3 – Route Representation / hình học tuyến
+1.  Biểu diễn một route thành danh sách các waypoint có thứ tự: A, P1, P2, …, B; A và B cố định. Cho STEP 2 chọn 2–4 waypoint trung gian bằng tay.
+2.  Kiểm tra dữ liệu từng waypoint: lat thuộc [-90, 90], lon thuộc [-180, 180], không trùng nhau liên tiếp nếu không có lý do.
+3.  Dùng khoảng cách geodesic/geographic (không dùng khoảng cách Euclid theo độ lat/lon) để tính tổng hải lý.
+4.  Rải các sample dọc MỌI đoạn tuyến theo khoảng cách không quá 5–10 nm (tham số cấu hình); đoạn thẳng giữa 2 waypoint có thể cắt qua đất dù bản thân waypoint ở biển.
+5.  Vẽ hình route bằng đường nối các điểm; lưu route dạng JSON/GeoJSON với tọa độ và thứ tự được ghi rõ.
+# Ví dụ cấu trúc dữ liệu (tọa độ chỉ minh họa kiểu, KHÔNG dùng làm hải trình thực tế)
+route = [(lat_A, lon_A), (lat_P1, lon_P1), (lat_P2, lon_P2), (lat_B, lon_B)]
+# Nếu xuất GeoJSON, mỗi tọa độ phải dùng thứ tự [longitude, latitude].
+Sản phẩm: src/route_geometry.py, data/routes/manual_routes.json, hình 03 tuyến và bảng tổng chiều dài.
+Nhiệm vụ 2.4 – Constraint Handling: hard / soft
+Tình huống
+Xử lý đề nghị ở STEP 2
+Lưu bằng chứng
+Cắt qua đất, vùng cấm rõ ràng
+Hard infeasible; xét toàn bộ polyline/đoạn tuyến, không chỉ waypoint.
+Tên đoạn, chiều dài/điểm giao.
+Ngoài phạm vi thời tiết, thiếu biến bắt buộc
+Invalid data; không thay bằng 0 và không chấm score như bình thường.
+Tọa độ + timestamp lỗi.
+Sóng vượt ngưỡng nhóm tự xác lập
+Xác định trước: hard safety hoặc soft violation; ghi lý do và nguồn/giả định ngưỡng.
+Hs, ngưỡng, độ vượt.
+Waypoint lặp / đoạn gần 0
+Đánh dấu tuyến không hợp lệ hoặc loại điểm trùng có lưu log.
+Chỉ số waypoint.
+Đường vòng bất thường
+Có thể soft penalty theo tỷ số dài hơn tuyến tham chiếu khả thi.
+Tỷ số và trọng số.
+Quan trọng: lưu feasible (bool), violations (dict) và tổng mức vi phạm chuẩn hóa. Không dựa vào một số penalty khổng lồ không có cơ sở; ở STEP 2 tách rõ kiểm tra khả thi và điểm chất lượng tuyến hợp lệ.
+Nhiệm vụ 2.5 – Xây dựng evaluate_route(): thời gian → nhiên liệu → CO₂
+Làm theo phương án đơn giản nhưng kiểm chứng được. Tính quãng đường từng đoạn bằng geodesic; rải điểm mẫu; xác định thời điểm tàu tới từng sample theo vận tốc dự kiến; lấy thời tiết đúng tọa độ/thời điểm; tích lũy thời gian, nhiên liệu và CO₂. Phải khai báo đầy đủ giả thiết vận hành.
+Thành phần
+Quy tắc phiên bản tối thiểu
+Lưu ý bắt buộc
+Quãng đường
+Tổng chiều dài các đoạn (nm), geodesic.
+Kiểm tra route A→A, đối xứng và đơn vị.
+Thời gian
+Δt (giờ) = Δd (nm) / SOG (knot).
+SOG > 0; dòng chảy chỉ tính nếu có dữ liệu.
+Thời tiết
+Có thể chọn mô hình giảm STW do sóng/gió với hệ số giả định và giải thích.
+Không gọi hệ số thử nghiệm là hiệu chỉnh tàu thực.
+Nhiên liệu
+Fuel (kg) = Σ[Power(kW) × SFOC(g/kWh) × Δt(h)] / 1000.
+Cần công suất dịch vụ/giả định có ghi rõ; không tự lấy MCR làm tải liên tục.
+CO₂
+CO₂ (tấn) = Fuel (tấn) × CF (tCO₂/t nhiên liệu).
+Nguồn và loại nhiên liệu phải nhất quán; là estimated tank-to-wake CO₂.
+HAI PHƯƠNG ÁN CHO SINH VIÊN CHỌNA — Giai đoạn chạy thử: giữ power + SFOC cố định, tính thời gian theo STW giả định và dòng chảy nếu có. 
+B — Nâng cấp: thêm quan hệ thời tiết→tốc độ/công suất có tài liệu và hiệu chuẩn. KHÔNG đồng thời tự tăng công suất và giảm vận tốc theo nhiều hệ số tùy tiện (dễ đếm đôi bất lợi thời tiết).
+Sản phẩm: src/evaluator.py có hàm thuần, từ điển kết quả chuẩn hóa và log phân rã từng đoạn. Nếu chưa có thông số tàu đủ tin cậy, chỉ chạy “toy model” và gắn nhãn minh họa, không công bố mức CO₂ thực tế.
+Nhiệm vụ 2.6 – Chốt fitness và baseline cho giai đoạn sau
+Với cùng một loại nhiên liệu và hệ số phát thải, fuel và CO₂ là hai thước đo tỷ lệ thuận: KHÔNG cộng cả hai như hai mục tiêu độc lập. Khuyến nghị ở cấp trường: lấy fuel làm mục tiêu chính, thời gian là ràng buộc/đại lượng phụ; nếu dùng tổng có trọng số, chuẩn hóa mọi đại lượng trước khi cộng.
+# Một ví dụ cấu trúc, chỉ áp dụng cho route feasible:
+fitness = fuel_t / fuel_ref_t + alpha * (time_h / time_ref_h)
+# alpha phải được nhóm công bố và kiểm tra độ nhạy.
+# Route infeasible: feasible=False, fitness=None; lưu violations riêng.
+Baseline cần có định nghĩa chính xác: tuyến tham chiếu hợp lệ tự thiết kế (manual feasible), hoặc shortest feasible path trên miền biển. Great-circle là ngắn nhất hình học trên cầu nhưng có thể cắt đất; Rhumb Line giữ hướng không đổi và không mặc nhiên ngắn nhất. Tất cả baseline phải đánh giá BẰNG CÙNG evaluate_route().
+Nhiệm vụ 2.7 – Unit test, sanity check và đối chiếu bằng tay
+ID
+Kiểm thử tối thiểu
+Kỳ vọng
+T01
+Khoảng cách cùng một tọa độ
+0 nm.
+T02
+Khoảng cách A→B và B→A
+Bằng nhau trong sai số số học.
+T03
+Tuyến chỉ có waypoint ngoài biển nhưng đoạn đi qua đất
+feasible=False.
+T04
+Tuyến hợp lệ, thời tiết đủ dữ liệu
+Có distance/time/fuel/CO₂ dương và không lỗi.
+T05
+Thiếu thời điểm hoặc tọa độ trong weather grid
+Invalid data; KHÔNG trả mặc định thời tiết = 0.
+T06
+Nhiên liệu tăng, giữ cùng CF
+CO₂ tăng cùng tỷ lệ.
+T07
+Cùng route, dữ liệu và cấu hình
+Đầu ra trùng nhau qua hai lần chạy.
+T08
+Dòng chảy ngược/thuận (nếu bật currents)
+Trong mô hình cố định STW: thời gian ngược dài hơn thuận.
+T09
+Bất kỳ SOG <= 0 / SFOC <= 0 / power < 0
+Báo invalid, không sinh số âm/vô hạn vô nghĩa.
+T10
+Đổi waypoint tạo tuyến dài hơn, thời tiết giống nhau
+Distance tăng; các chỉ số khác được giải thích theo mô hình.
+Ít nhất 01 ca phải tính tay: 100 nm ở 10 knot → 10 h. Giả định P=1.000 kW, SFOC=200 g/kWh thì fuel=2.000 kg=2 tấn. Nếu CF minh họa 3,114 thì CO₂=6,228 tấn. Các số này CHỈ LÀ TEST TÍNH TOÁN, không phải thông số tàu của nhóm.
+Nhiệm vụ 2.8 – Trình diễn và đóng gói
+1.  Vẽ 03 tuyến đã kiểm thử lên bản đồ đất/biển; tô một biến Hs từ dataset thật (nếu đã tải), ghi rõ ngày/giờ UTC và nguồn.
+2.  Với từng tuyến, hiển thị bảng distance_nm, duration_h, fuel_t, co2_t, feasible, violations, fitness (nếu có).
+3.  Chạy pytest hoặc script test từ terminal; ảnh chụp kết quả pass/fail và 01 ví dụ đầu ra JSON.
+4.  Ghi README hướng dẫn cài đặt và chạy lại theo thứ tự: setup → load sample → inspect map → evaluate routes → tests.
+5.  Tự nêu rõ hạn chế: giả định nhiên liệu, độ phân giải thời tiết, bản đồ chưa thay thế hải đồ, không dùng để điều hướng thực.
+IV. Bộ khung mã nguồn và định dạng giao diện hàm
+greenship/
+├── data/raw/               # file gốc, kèm source_register.csv
+├── data/processed/         # subset đã chuẩn hóa
+├── data/routes/            # 3 tuyến JSON + thông tin scenario
+├── src/weather.py          # weather_at(...)
+├── src/route_geometry.py   # sampling, geodesic, intersection
+├── src/constraints.py      # check_constraints(...)
+├── src/evaluator.py        # evaluate_route(...)
+├── tests/test_evaluator.py # tối thiểu 10 ca
+├── outputs/                # bản đồ, bảng, logs
+├── config/ship.json        # thông số + nguồn/giả định
+└── README.md
+def evaluate_route(route, departure_utc, ship, weather, land, cfg):
+    """Không gọi COA/RIME trong hàm này."""
+    # 1. validate input and route geometry
+    # 2. sample each segment (geo + UTC timestamps)
+    # 3. fetch weather, fail loudly if missing
+    # 4. evaluate hard/soft constraints
+    # 5. accumulate distance, travel time, fuel, CO2
+    # 6. score only if feasible, return diagnostics
+    return {
+        "feasible": ..., "violations": {...},
+        "distance_nm": ..., "duration_h": ...,
+        "fuel_t": ..., "co2_t": ...,
+        "fitness": ..., "segments": [...]
+    }
+Quy tắc: cùng một route, ship, weather và cfg phải cho cùng kết quả; không thêm random trong evaluator. Giữ API này ổn định để STEP 3 chỉ việc truyền nghiệm do COA/RIME tạo ra.
+V. Phân công nhóm và mốc tự kiểm
+Nhân sự
+Nhiệm vụ trọng tâm STEP 2
+Đầu ra bắt buộc
+Khóa scenario, route/geometry, thiết kế evaluator tổng hợp.
+config, route_geometry.py, evaluator.py
+Dữ liệu thời tiết–hải dương; kiểm metadata, chuẩn hóa UTC/units.
+weather.py, dữ liệu subset, data audit
+Land mask, constraint handling, viết test, trực quan kiểm chứng.
+constraints.py, tests, bản đồ
+Đây chỉ là đề nghị của thầy. Cả ba phải kiểm tra chéo và đều phải giải thích được toàn bộ evaluate_route(); không được lấy phân công “em làm COA/RIME” ở STEP 1 để bỏ qua phần nền tảng.
+Mốc
+Kết quả phải có
+Quy tắc qua cổng
+Cổng A – Dữ liệu
+Mẫu NetCDF/land mở được; nguồn và metadata rõ.
+Không có nguồn thật → chưa qua A.
+Cổng B – Hình học
+03 route, distance, land intersection, mask.
+Có tuyến cắt đất bị nhận valid → chưa qua B.
+Cổng C – Evaluator
+Tính được từng segment với đúng UTC/đơn vị.
+Thiếu dữ liệu mà vẫn ra kết quả hợp lệ → chưa qua C.
+Cổng D – Nghiệm thu
+Tối thiểu 10 test, báo cáo, map, demo.
+Cả nhóm trả lời được → kết thúc STEP 2.
+VI. Checklist nghiệm thu STEP 2
+☐  01. Khóa cặp cảng, một departure UTC, phạm vi/lưới thời tiết, tàu mẫu và phạm vi ngoại lệ.
+☐  02. Tải và mở được ít nhất 01 file thời tiết thật và 01 bộ land polygons, có screenshot.
+☐  03. Có source_register với URL, dataset ID/version, ngày giờ, biến, đơn vị, coverage.
+☐  04. Có weather_at() và quy tắc xử lý missing/out-of-range minh bạch.
+☐  05. Biểu diễn được ít nhất 03 tuyến thủ công dạng waypoint.
+☐  06. Tính distance nm hợp lý bằng geodesic, kiểm segment chứ không chỉ waypoint.
+☐  07. Phân loại đúng hard/soft constraints, trả violations có ý nghĩa.
+☐  08. Có thông số tàu + SFOC/CF kèm nguồn/ghi giả định rõ ràng.
+☐  09. Có evaluate_route() ổn định, không ngẫu nhiên, phân rã được từng segment.
+☐  10. Tính được time, fuel và estimated CO₂ có kiểm tra đơn vị.
+☐  11. Baseline không gọi Rhumb Line là ngắn nhất; mọi route dùng chung evaluator.
+☐  12. Có ít nhất 10 tests, gồm thiếu dữ liệu và tuyến cắt đất; lưu kết quả.
+☐  13. Có một ví dụ tính tay và đối chiếu bằng code.
+☐  14. Có bản đồ 03 tuyến và bảng kết quả không khẳng định tiết kiệm khi chưa tối ưu.
+☐  15. Có README, cấu trúc dự án, hướng dẫn chạy và nêu giới hạn mô hình.
+☐  16. Ba thành viên đều giải thích được luồng dữ liệu và một lỗi minh họa.
+QUYẾT ĐỊNH CHUYỂN SANG STEP 3
+Chỉ khi 16/16 tiêu chí hoàn thành và các lỗi ảnh hưởng tính đúng được xử lý. STEP 3 mới kiểm chứng COA, RIME độc lập rồi tiến tới hybrid. Không dùng mô hình nền tảng chưa nghiệm thu để công bố “tiết kiệm X% CO₂”.
+VII. Nguồn chính thức để nhóm tự truy cập và xác nhận
+ERA5 hourly single levels (gió/sóng): https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels?tab=download
+Copernicus Marine Toolbox – giới thiệu: https://help.marine.copernicus.eu/en/articles/7949409-copernicus-marine-toolbox-introduction
+Copernicus Marine – API subset: https://help.marine.copernicus.eu/en/articles/8283072-copernicus-marine-toolbox-api-subset
+Copernicus Marine – API options: https://toolbox-docs.marine.copernicus.eu/en/v2.4.0b1/python-interface.html
+Natural Earth – land polygons 1:10m: https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-land/
+Reference về CF theo loại nhiên liệu (xem bảng): https://triplef.lindholmen.se/sites/default/files/2023-11/slutrapport_2018.1.4c_biofuels_for_low_carbon_shipping_bioship.pdf
+word/footnotes.xml
+word/endnotes.xml
+word/header1.xml
+GREEN SHIP WEATHER ROUTING  /  HƯỚNG DẪN TRIỂN KHAI
+word/footer1.xml
+NHÓM HẢI THẦN  •  STEP 2      |      Trang 1

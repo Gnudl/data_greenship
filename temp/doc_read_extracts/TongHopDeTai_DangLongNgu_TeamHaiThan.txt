@@ -1,0 +1,25 @@
+SHEET Khoa.....
+A1: TỔNG HỢP ĐỀ TÀI KHOA HỌC VÀ CÔNG NGHỆ CẤP TRƯỜNG DÀNH CHO SINH VIÊN, HỌC VIÊN, NGHIÊN CỨU SINH NĂM HỌC 2026-2027 (ĐỢT 2)
+A2: STT | B2: Tên nhiệm vụ
+KHCN | C2: Đơn vị 
+chủ trì  | D2: Chủ nhiệm 
+đề tài | E2: GV hướng dẫn | F2: Mục tiêu nghiên cứu | G2: Nội dung nghiên cứu chính | H2: Dự kiến kết quả đạt được | I2: Kinh phí
+(triệu đồng) | J2: Thời gian thực hiện (tháng)
+A3: 1 | B3: Nghiên cứu thuật toán lai Crayfish–RIME cho bài toán tối ưu lộ trình hàng hải thích ứng thời tiết nhằm giảm tiêu hao nhiên liệu và phát thải CO₂ | C3: Khoa Công nghệ thông tin, Trường Đại học Công Thương TP.Hồ Chí Minh | D3: Đặng Long Ngũ | E3: Nguyễn Hải Yến  | F3: –Xây dựng mô hình tối ưu lộ trình hàng hải có xét đến các điều kiện thời tiết - hải dương và đặc điểm vận hành của tàu, hướng đến giảm mức tiêu thụ nhiên liệu và lượng CO₂ phát thải ước tính.
+–Thu thập, chuẩn hóa dữ liệu thời tiết - hải dương và xây dựng mô hình biểu diễn lộ trình dưới dạng các waypoint, làm cơ sở cho quá trình tối ưu hóa.
+–Nghiên cứu, cài đặt và phát triển thuật toán lai COA–RIME nhằm tìm kiếm lộ trình phù hợp dựa trên các tiêu chí về quãng đường, thời gian hành trình, nhiên liệu và phát thải CO₂.
+–Đánh giá hiệu quả của thuật toán COA–RIME thông qua việc so sánh với tuyến đường chuẩn và các thuật toán thành phần COA, RIME trong cùng điều kiện thực nghiệm.
+–Xây dựng ứng dụng trực quan cho phép lựa chọn hành trình, thời điểm khởi hành và hiển thị lộ trình tối ưu cùng các thông số liên quan. | G3: Nội dung 1: Nghiên cứu và xây dựng thuật toán lai COA–RIME 
+Nội dung 2: Chuẩn bị dữ liệu thời tiết - hải dương và xây dựng chương trình đánh giá lộ trình
+Nội dung 3: Thực nghiệm và đánh giá hiệu năng
+Nội dung 4: Xây dựng ứng dụng web minh họa và hoàn thiện báo cáo | H3: Dạng I:
+- 01 bài báo khoa học được đăng hoặc ở trạng thái chấp nhận trên tạp chí/ hội thảo trong hoặc ngoài nước có chỉ số ISSN/ISBN do chủ nhiệm đề tài là tác giả chính
+- Tham gia các cuộc thi sinh viên nghiên cứu khoa học cấp Trường, cấp Thành phố/Bộ
+Dạng II:
+- Ứng dụng web demo hỗ trợ mô phỏng và định tuyến hàng hải thích ứng thời tiết bằng thuật toán lai COA–RIME.
+- Báo cáo tổng kết nguyên lý, mô hình toán và đánh giá thực nghiệm thuật toán lai COA–RIME cho bài toán định tuyến tàu biển (kèm dữ liệu đối chứng và mã nguồn chương trình). | I3: 25 | J3: 12
+A4: 2
+A5: Tổng cộng: | I5: 25
+H6: (Tổng cộng có …... đề tài)
+H8: Thành phố Hồ Chí Minh, ngày ....tháng ...năm....   
+H9:                        Trưởng đơn vị chủ trì

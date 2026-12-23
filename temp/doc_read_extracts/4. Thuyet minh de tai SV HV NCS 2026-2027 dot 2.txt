@@ -1,0 +1,1280 @@
+word/header1.xml
+word/header2.xml
+word/footer1.xml
+word/footer2.xml
+word/footer3.xml
+word/footer4.xml
+word/comments.xml
+- Điền đầy đủ dòng và cột. Không có để "0".
+- Công LĐ, Chi khác: Kinh phí khoán chi
+- NVL, Thiết bị: Kinh phí không khoán chi.
+word/commentsExtended.xml
+word/document.xml
+THUYẾT MINH  
+ĐỀ TÀI KHOA HỌC VÀ CÔNG NGHỆ CẤP TRƯỜNG DÀNH CHO 
+SINH VIÊN, HỌC VIÊN, NGHIÊN CỨU SINH NĂM HỌC 2026-2027 (ĐỢT 2) 
+I. THÔNG TIN CHUNG VỀ ĐỀ TÀI
+1
+Tên đề tài
+1a
+Mã số (được cấp khi Hồ sơ trúng tuyển)
+Nghiên cứu thuật toán lai Crayfish–RIME cho bài toán tối ưu lộ trình hàng hải thích ứng thời tiết nhằm giảm tiêu hao nhiên liệu và phát thải CO₂
+2
+Thời gian thực hiện: 12 tháng
+   (Từ tháng 12/2026 đến 11/2027)
+3
+Tổng kinh phí thực hiện: 25 triệu đồng, trong đó:
+Nguồn
+Kinh phí (triệu đồng)
+- Nguồn thu của Trường          
+25
+Trong đó: + Kinh phí khoán
+25
+           + Kinh phí không khoán
+0
+- Nguồn khác                           
+0
+4
+Chủ nhiệm đề tài 
+Họ và tên: Đặng Long Ngũx
+x
+Ngày, tháng, năm sinh: 11/06/2007                        Giới tính: Nam            Nữ 
+Địa chỉ:  2B Bùi Xuân Phái, Phường Tây Thạnh, Thành phố Hồ Chí Minh
+Điện thoại: 0397586455                                         E-mail: gnudl06@gmail.com
+5
+Người hướng dẫn:
++ Nguyễn Hải Yến 
+Học hàm/học vị: Thạc sĩ 
+Điện thoại: 0936522047
+6
+Đơn vị chủ trì đề tài: Khoa Công nghệ thông tin, Trường Đại học Công Thương TP. Hồ Chí Minh
+Địa chỉ: 140 Lê Trọng Tấn, Phường Tây Thạnh, Thành phố Hồ Chí Minh
+Họ và tên Trưởng đơn vị: TS. Nguyễn Hồng Vũ
+Điện thoại: 0988000092
+7
+ Các thành viên thực hiện đề tài
+ (Ghi những người có đóng góp khoa học và chủ trì thực hiện những nội dung chính của đề tài, không quá 05 người kể cả chủ nhiệm đề tài. Những thành viên tham gia khác lập danh sách theo mẫu này và gửi kèm theo hồ sơ khi đăng ký)
+TT
+Họ và tên
+Chức danh thực hiện đề tài
+Mã số sinh viên – Lớp
+1
+Đặng Long Ngũ
+Chủ nhiệm
+2001250371 – 16DHTH06
+2
+Nguyễn Trần Như Nguyệt
+Thành viên
+2001250383 – 16DHTH06
+3
+Nguyễn Phương Thùy
+Thành viên
+2001250557 – 16DHTH06
+II. MỤC TIÊU, NỘI DUNG KH&CN VÀ PHƯƠNG ÁN TỔ CHỨC THỰC HIỆN ĐỀ TÀI
+8
+Mục tiêu của đề tài (Bám sát và cụ thể hoá định hướng mục tiêu theo đặt hàng)
+Xây dựng mô hình tối ưu lộ trình hàng hải có xét đến các điều kiện thời tiết - hải dương và đặc điểm vận hành của tàu, hướng đến giảm mức tiêu thụ nhiên liệu và lượng CO₂ phát thải ước tính.
+Thu thập, chuẩn hóa dữ liệu thời tiết - hải dương và xây dựng mô hình biểu diễn lộ trình dưới dạng các waypoint, làm cơ sở cho quá trình tối ưu hóa.
+Nghiên cứu, cài đặt và phát triển thuật toán lai COA–RIME nhằm tìm kiếm lộ trình phù hợp dựa trên các tiêu chí về quãng đường, thời gian hành trình, nhiên liệu và phát thải CO₂.
+Đánh giá hiệu quả của thuật toán COA–RIME thông qua việc so sánh với tuyến đường chuẩn và các thuật toán thành phần COA, RIME trong cùng điều kiện thực nghiệm.
+Xây dựng ứng dụng trực quan cho phép lựa chọn hành trình, thời điểm khởi hành và hiển thị lộ trình tối ưu cùng các thông số liên quan.
+9
+Tình trạng đề tài        
+ ☑ Mới          ☐ Kế tiếp hướng nghiên cứu của chính nhóm tác giả
+                                              ☐ Kế tiếp nghiên cứu của người khác
+10
+Tổng quan tình hình nghiên cứu, luận giải về mục tiêu và những nội dung nghiên cứu của đề tài
+10.1 Đánh giá tổng quan tình hình nghiên cứu thuộc lĩnh vực của đề tài
+Ngoài nước (Phân tích đánh giá được những công trình nghiên cứu có liên quan với những kết quả nghiên cứu mới nhất trong lĩnh vực nghiên cứu của đề tài; nêu được những bước tiến  về trình độ KH&CN của những kết quả nghiên cứu đó)
+         Trong bối cảnh vận tải biển ngày càng được chú trọng đến hiệu quả khai thác, tiết kiệm nhiên liệu và giảm tác động đến môi trường, bài toán định tuyến hàng hải thích ứng thời tiết (Ship Weather Routing) đã và đang được nghiên cứu nhằm lựa chọn được tuyến đường và tốc độ hành trình phù hợp với điều kiện môi trường của biển. 
+         Trong giai đoạn đầu, các phương pháp như Isochrone, Quy hoạch động, Calculus of Variations và các thuật toán tìm đường như Dijkstra, A* đã được áp dụng để xác định tuyến đường tối ưu dưới điều kiện môi trường cho trước [1].Những phương pháp này là nền tảng của bài toán weather routing. Chúng mô hình hóa được chuyển động của tàu và tìm ra tuyến đi hợp lý trong không gian biển. Tuy vậy khi yêu cầu về độ chính xác và về thời gian đến càng cao hơn, các phương pháp này bộc lộ giới hạn và cần được cải tiến thêm.
+         Để khắc phục những hạn chế của các phương pháp truyền thống, nhiều hướng tiếp cận tối ưu đã được nghiên cứu và áp dụng nhằm giải quyết bài toán định tuyến hàng hải trong điều kiện môi trường phức tạp. Lin và cộng sự [2] sử dụng phương pháp Modified Isochrone ba chiều (3DMI) để xác định tuyến hành trình phù hợp dưới tác động của các yếu tố môi trường như sóng, gió và dòng hải lưu. Ma và cộng sự [3] đề xuất thuật toán NSGA-III cải tiến nhằm tối ưu lộ trình dựa trên nhiều tiêu chí. Bên cạnh đó, Abdalsalam và Szłapczyńska [4] nghiên cứu khả năng ứng dụng tính toán hiệu năng cao (HPC) trong định tuyến đa mục tiêu, trong khi Kalinichenko và cộng sự [5] tổng quan các phương pháp tối ưu quỹ đạo phục vụ vận tải thủy bền vững. Nhìn chung, các nghiên cứu trên cho thấy sự đa dạng trong cách tiếp cận bài toán định tuyến hàng hải, từ cải tiến phương pháp xác định tuyến đến ứng dụng các thuật toán tối ưu. Đây là cơ sở để tiếp tục nghiên cứu những phương pháp tối ưu khác nhằm tìm kiếm lộ trình phù hợp với điều kiện thời tiết, đồng thời xem xét các tiêu chí về thời gian, nhiên liệu và an toàn hàng hải.
+        Song metaheuristic cũng có điểm yếu. Kết quả phụ thuộc nhiều vào cơ chế tìm kiếm và cách đặt tham số, nên tốc độ hội tụ và chất lượng nghiệm thay đổi theo từng bài toán. Cùng lúc đó, nhiều thuật toán metaheuristic mới ra đời. Crayfish Optimization Algorithm (COA) [6] mô phỏng hành vi tránh nóng, tìm hang và kiếm ăn của tôm hùm đất. RIME [7] mô phỏng quá trình hình thành băng sương. Hai thuật toán này đã được cải tiến và áp dụng vào các bài toán quỹ đạo, đường đi. Leng và cộng sự [8] nâng cấp COA bằng học đối lập khúc xạ trực giao cho bài toán quỹ đạo cánh tay robot. Gu và cộng sự [9] cải tiến RIME theo nhiều chiến lược cho bài toán lập đường đi ba chiều của tàu mặt không người lái (USV). Các kết quả này cho thấy COA và RIME có tiềm năng với bài toán tìm đường. Tuy nhiên, trong phạm vi các tài liệu nhóm đã khảo sát, chưa thấy công trình nào kết hợp hai thuật toán này cho bài toán định tuyến tàu biển có xét thời tiết và phát thải.
+Trong nước (Phân tích, đánh giá tình hình nghiên cứu trong nước thuộc lĩnh vực nghiên cứu của đề tài, đặc biệt phải nêu cụ thể được những kết quả KH&CN liên quan đến đề tài mà các cán bộ tham gia đề tài đã thực hiện. Nếu có các đề tài cùng bản chất đã và đang được thực hiện ở cấp khác, nơi khác thì  phải giải trình rõ các nội dung kỹ thuật liên quan đến đề tài này; Nếu phát hiện có đề tài đang tiến hành mà đề tài này có thể phối hợp nghiên cứu được thì cần ghi rõ Tên đề tài, Tên Chủ nhiệm đề tài và cơ quan chủ trì đề tài đó)
+       Tại Việt Nam, các nghiên cứu về tối ưu hành trình tàu biển và giảm tiêu hao nhiên liệu đã được triển khai theo nhiều hướng khác nhau. Phạm Nguyên Đăng Khoa và cộng sự [10] nghiên cứu mô phỏng và lựa chọn phương án tối ưu tuyến hàng hải luồng Hải Phòng. Đoàn Hữu Khánh và cộng sự [11] xây dựng thuật toán tìm tuyến đường nhằm giảm tiêu hao nhiên liệu có xét đến ràng buộc thời gian đối với tàu chở hàng. Bên cạnh đó, Nguyễn Văn Tiến và Đỗ Khắc Tiệp [12] nghiên cứu ứng dụng học tăng cường để tối ưu đồng thời tốc độ và mức tiêu thụ nhiên liệu trong quá trình vận hành tàu thủy. Những nghiên cứu này cho thấy việc tối ưu tuyến đường và nâng cao hiệu quả sử dụng nhiên liệu đang được quan tâm trong lĩnh vực hàng hải tại Việt Nam.
+       Ở hướng nghiên cứu về lập tuyến và nâng cao hiệu quả khai thác tàu biển, Nguyễn Viết Thành, Lương Công Nhớ và Nguyễn Minh Đức [13] nghiên cứu phương pháp lập tuyến tàu biển đa tỷ lệ. Trần Quốc Chuẩn [14] nghiên cứu xác định hiệu số mớn nước tối ưu nhằm nâng cao hiệu quả sử dụng nhiên liệu trên tàu biển. Mặc dù tiếp cận bài toán ở các khía cạnh khác nhau, những công trình này góp phần cung cấp cơ sở tham khảo về phương pháp tối ưu hành trình và hiệu quả khai thác tàu.
+       Ngoài ra, một số nghiên cứu tập trung vào các yếu tố ảnh hưởng đến mức tiêu thụ nhiên liệu và an toàn hàng hải. Đoàn Hữu Khánh, Đinh Anh Tuấn và Hoàng Đức Tuấn [15] xây dựng mô hình tính toán nhiên liệu tiêu thụ theo thời gian thực dựa trên công suất tức thời và suất tiêu hao nhiên liệu bằng phương pháp nội suy, có xét đến lực cản bổ sung. Lê Quang, Phạm Thị Thanh Hương và Ngô Văn Hệ [16] nghiên cứu ứng dụng thực nghiệm và phương pháp động lực học chất lỏng tính toán (CFD) nhằm giảm lực cản và tiêu hao nhiên liệu trên tàu thủy. Trong khi đó, Lê Sơn Tùng và cộng sự [17] nghiên cứu xây dựng mô hình dự báo rủi ro trong vận chuyển đường biển. Các kết quả này là cơ sở tham khảo cho việc xây dựng mô hình đánh giá mức tiêu hao nhiên liệu và xem xét các yếu tố rủi ro trong quá trình xác định lộ trình tàu.
+       Nhìn chung, các nghiên cứu trong nước đã đề cập đến nhiều khía cạnh của bài toán tối ưu hành trình, từ lựa chọn tuyến đường, điều chỉnh điều kiện vận hành đến tính toán nhiên liệu và đánh giá rủi ro. Tuy nhiên, trong phạm vi các tài liệu đã khảo sát, việc kết hợp thuật toán COA và RIME để tối ưu lộ trình hàng hải thích ứng với điều kiện thời tiết, hướng đến giảm tiêu hao nhiên liệu và phát thải CO₂ chưa được nghiên cứu trực tiếp. Đây là cơ sở để đề tài tiếp tục nghiên cứu khả năng lai ghép hai thuật toán, đồng thời xây dựng mô hình và tiến hành thực nghiệm nhằm đánh giá hiệu quả tối ưu lộ trình trong các điều kiện thời tiết khác nhau.
+10.2 Luận giải về việc đặt ra mục tiêu và những nội dung cần nghiên cứu của đề tài 
+(Trên cơ sở đánh giá tình hình nghiên cứu trong và ngoài nước, phân tích những công trình nghiên cứu có liên quan, những kết quả mới nhất trong lĩnh vực nghiên cứu đề tài, đánh giá những khác biệt về trình độ KH&CN trong nước và thế giới, những vấn đề đã được giải quyết, cần nêu rõ những vấn đề còn tồn tại, chỉ ra những hạn chế cụ thể, từ đó nêu được hướng giải quyết mới - luận giải  và cụ thể hoá mục tiêu đặt ra của đề tài và những nội dung cần thực hiện trong đề tài để đạt được mục tiêu)
+       Nhìn lại các nghiên cứu trong và ngoài nước, bài toán tối ưu lộ trình hàng hải thích ứng thời tiết đã được tiếp cận bằng nhiều phương pháp khác nhau. Các phương pháp như Dijkstra, A*, Isochrone và quy hoạch động đã tạo nền tảng cho việc xác định tuyến hành trình [1]. Tuy nhiên, khi xét đến sự thay đổi của điều kiện thời tiết – hải dương cùng nhiều tiêu chí đánh giá, bài toán trở nên phức tạp hơn. Những nghiên cứu tiếp theo đã xem xét tác động tổng hợp của các yếu tố môi trường động [2], đồng thời ứng dụng các thuật toán tối ưu đa mục tiêu [3] và nghiên cứu khả năng hỗ trợ tính toán hiệu năng cao [4]. Mặc dù mở rộng được cách tiếp cận bài toán, hiệu quả của các thuật toán tối ưu vẫn phụ thuộc vào cơ chế tìm kiếm, cách thiết lập tham số và điều kiện thực nghiệm. Trong đó, COA [6] và RIME [7] là hai thuật toán metaheuristic có cơ chế tìm kiếm khác nhau, đồng thời đã được nghiên cứu cải tiến và ứng dụng trong các bài toán tối ưu quỹ đạo, lập đường đi [8], [9].
+       Ở trong nước, các nghiên cứu đã tập trung vào những hướng như lựa chọn tuyến hành trình, giảm tiêu hao nhiên liệu và nâng cao hiệu quả vận hành tàu biển [10]–[14]. Bên cạnh đó, một số công trình xây dựng mô hình tính toán nhiên liệu, nghiên cứu lực cản tàu thủy và dự báo rủi ro trong vận chuyển đường biển [15]–[17], góp phần cung cấp cơ sở cho việc đánh giá chất lượng lộ trình. Tuy nhiên, trong phạm vi các tài liệu nhóm đã khảo sát, những nghiên cứu này chủ yếu giải quyết từng khía cạnh riêng của bài toán. Việc kết hợp COA và RIME để tối ưu lộ trình hàng hải thích ứng thời tiết, đồng thời xem xét mức tiêu hao nhiên liệu và phát thải CO₂, chưa được đề cập trực tiếp. Trong khi đó, điều kiện sóng, gió và dòng chảy có thể ảnh hưởng đến thời gian hành trình và mức tiêu hao nhiên liệu, khiến tuyến đường ngắn nhất chưa chắc là phương án tiết kiệm nhiên liệu nhất. Đây là vấn đề cần được xem xét khi nghiên cứu tối ưu lộ trình hàng hải theo hướng giảm nhiên liệu và phát thải.
+       Từ những vấn đề trên, đề tài đề xuất nghiên cứu thuật toán lai COA–RIME cho bài toán tối ưu lộ trình hàng hải thích ứng thời tiết. COA [6] và RIME [7] sử dụng những cơ chế cập nhật nghiệm khác nhau, tạo cơ sở để xem xét khả năng kết hợp giữa hai thuật toán. Hướng lai ghép được nghiên cứu thông qua việc phối hợp các cơ chế tìm kiếm ngay trong quá trình tối ưu, chẳng hạn như phân chia quần thể, chia sẻ nghiệm tốt hoặc luân phiên cơ chế cập nhật. Việc kết hợp này hướng đến duy trì sự đa dạng của quần thể, hạn chế nguy cơ hội tụ sớm và cân bằng giữa khả năng khám phá và khai thác nghiệm. Tuy nhiên, hiệu quả thực tế của thuật toán lai cần được kiểm chứng thông qua các kịch bản và kết quả thực nghiệm cụ thể.
+       Đề tài dự kiến đánh giá chất lượng lộ trình bằng một hàm mục tiêu tổng hợp dựa trên quãng đường, thời gian hành trình, mức tiêu hao nhiên liệu và phát thải CO₂ ước tính, đồng thời áp dụng các mức phạt đối với những lộ trình vi phạm ràng buộc. Việc sử dụng chung một mô hình đánh giá giúp so sánh kết quả giữa COA, RIME, thuật toán lai COA–RIME và tuyến chuẩn trên cùng điều kiện thực nghiệm. Trong phạm vi đề tài, hướng nghiên cứu tập trung vào thiết kế và kiểm chứng thuật toán lai, thay vì phát triển một phương pháp tối ưu đa mục tiêu Pareto mới. Những hướng mở rộng như tối ưu Pareto hoặc lựa chọn toán tử thích nghi bằng Q-learning có thể được xem xét trong các nghiên cứu tiếp theo. Đóng góp dự kiến của đề tài tập trung vào cơ chế lai ghép COA–RIME, quá trình đánh giá thực nghiệm và ứng dụng trực quan hóa lộ trình.
+       Từ đó, mục tiêu của đề tài là xây dựng mô hình tối ưu lộ trình hàng hải có xét đến điều kiện thời tiết – hải dương và phát triển thuật toán lai COA–RIME nhằm tìm kiếm những tuyến hành trình hướng đến giảm tiêu hao nhiên liệu và phát thải CO₂. Để thực hiện, nhóm tiến hành thu thập và chuẩn hóa dữ liệu sóng, gió, dòng chảy cùng dữ liệu bản đồ biển cho các tuyến thử nghiệm, sau đó biểu diễn lộ trình bằng chuỗi điểm hành trình (waypoint). Tiếp theo, nhóm xây dựng mô hình đánh giá lộ trình theo quãng đường, thời gian, nhiên liệu và CO₂ ước tính, đồng thời cài đặt và kiểm thử COA, RIME độc lập. Trên cơ sở đó, nhóm phát triển thuật toán lai COA–RIME và thực hiện so sánh với tuyến chuẩn cùng hai thuật toán thành phần trong các điều kiện thực nghiệm tương đồng. Cuối cùng, nhóm xây dựng ứng dụng web cho phép lựa chọn cảng khởi hành, cảng đến, thời điểm xuất phát và trực quan hóa lộ trình cùng các chỉ số đánh giá. Các nội dung được triển khai từ xây dựng mô hình, thiết kế thuật toán đến thực nghiệm và phát triển ứng dụng, nhằm đánh giá khả năng áp dụng COA–RIME trong bài toán tối ưu lộ trình hàng hải thích ứng thời tiết.
+11
+Liệt kê danh mục các công trình nghiên cứu, tài liệu có liên quan đến đề tài đã trích dẫn khi đánh giá tổng quan
+[1]. Ship Weather Routing: A Taxonomy and Survey, Zis, T. P. V., Psaraftis, H. N. và Ding, L., Tạp chí Ocean Engineering, Vol. 213, 107697, 2020.
+[2]. The Optimization of Ship Weather-Routing Algorithm Based on the Composite Influence of Multi-Dynamic Elements, Lin, Y., Fang, M.-C. và Yeung, R. W., Tạp chí Applied Ocean Research, Vol. 43, pp. 184–194, 2013.
+[3]. Multi-objective Ship Weather Routing Method Based on the Improved NSGA-III Algorithm, Ma, D., Zhou, S., Han, Y. và cộng sự, Tạp chí Journal of Industrial Information Integration, Vol. 38, 100570, 2024.
+[4]. Towards Improved Ship Weather Routing Through Multi-Objective Optimization with High Performance Computing Support, Abdalsalam, M. và Szłapczyńska, J., Tạp chí TransNav: International Journal on Marine Navigation and Safety of Sea Transportation, Vol. 19, No. 1, pp. 93–103, 2025.
+[5]. Smart Routing for Sustainable Shipping: A Review of Trajectory Optimization Approaches in Waterborne Transport, Kalinichenko, Y., Rudenko, S., Holovan, A., Petrenko, D. và Ivanenko, V., Tạp chí Sustainability, Vol. 17, No. 18, 8466, 2025.
+[6]. Crayfish Optimization Algorithm, Jia, H., Rao, H., Wen, C. và Mirjalili, S., Tạp chí Artificial Intelligence Review, 2023.
+[7]. RIME: A Physics-Based Optimization, Su, H., Zhao, D., Heidari, A. A., Liu, L., Zhang, X., Mafarja, M. và Chen, H., Tạp chí Neurocomputing, Vol. 532, pp. 183–214, 2023.
+[8]. Enhanced Crayfish Optimization Algorithm: Orthogonal Refracted Opposition-Based Learning for Robotic Arm Trajectory Planning, Leng, Y., Cui, C. và Jiang, Z., Tạp chí PLOS ONE, Vol. 20, No. 2, e0318203, 2025.
+[9]. A Multi-Strategy Improved RIME Optimization Algorithm for Three-Dimensional USV Path Planning and Global Optimization, Gu, G., Lou, J. và Wan, H., Tạp chí Scientific Reports, Vol. 14, 12603, 2024.
+[10]. Tính toán mô phỏng và lựa chọn phương án tối ưu tuyến hàng hải luồng Hải Phòng trong điều khiển tàu biển, Phạm Nguyên Đăng Khoa, Vũ Đăng Thái và Nguyễn Phước Quý Phong, Tạp chí Khoa học Công nghệ Hàng hải, Vol. 85, pp. 1–6, 2026.
+[11]. Nghiên cứu xây dựng thuật toán tìm tuyến đường tối thiểu hóa nhiên liệu có ràng buộc thời gian ứng dụng cho tàu chở hàng, Đoàn Hữu Khánh, Trương Công Mỹ và Bùi Thị Hồng, Tạp chí Khoa học Công nghệ Hàng hải, Vol. 81, pp. 13–19, 2025. 
+[12]. Nghiên cứu một cách tiếp cận mới dựa trên học tăng cường cho bài toán tối ưu hóa đồng thời tốc độ và mức tiêu thụ nhiên liệu trong vận hành tàu thủy, Nguyễn Văn Tiến và Đỗ Khắc Tiệp, Tạp chí Khoa học Công nghệ Hàng hải, số 85, tr. 123–131, 2026. 
+[13]. Multi-Scale Automatic Route Planning Algorithms for Sea-Going Vessels, Nguyễn Viết Thành, Lương Công Nhớ và Nguyễn Minh Đức, kỷ yếu hội nghị quốc tế, 2013. 
+[14]. Nghiên cứu xác định hiệu số mớn nước tối ưu nhằm nâng cao hiệu quả sử dụng nhiên liệu trên tàu biển, Trần Quốc Chuẩn, Luận án Tiến sĩ Kỹ thuật, Trường Đại học Hàng hải Việt Nam, 2024. 
+[15]. Nghiên cứu xây dựng mô hình tính toán nhiên liệu tiêu thụ theo thời gian thực cho tàu thủy sử dụng phương pháp nội suy, Đoàn Hữu Khánh, Đinh Anh Tuấn và Hoàng Đức Tuấn, Tạp chí Khoa học Công nghệ Hàng hải, số 76, tr. 20–27, 2023. 
+[16]. Nghiên cứu thực nghiệm và ứng dụng CFD trong khai thác tàu thủy nhằm giảm tiêu hao nhiên liệu, Lê Quang, Phạm Thị Thanh Hương và Ngô Văn Hệ, Tạp chí Phát triển Khoa học và Công nghệ, tập 18, số K7, 2015. 
+[17]. Xây dựng mô hình dự báo rủi ro trong vận chuyển đường biển, Lê Sơn Tùng, Hà Thị Minh Nguyệt, Nguyễn Thúy An và Lê Ngọc Anh, Tạp chí Khoa học Công nghệ Hàng hải, số 68 (2021), tr. 73–79. 
+12
+Nội dung nghiên cứu khoa học và triển khai thực nghiệm của đề tài và phương án thực hiện
+(Luận cứ tiếp cận vấn đề nghiên cứu, thiết kế nghiên cứu, phương pháp nghiên cứu, kỹ thuật sẽ sử dụng gắn với từng nội dung chính của đề tài; so sánh với các phương pháp giải quyết tương tự khác và phân tích để làm rõ được tính mới, tính độc đáo, tính sáng tạo của đề tài)
+Nội dung 1: Nghiên cứu cơ sở lý thuyết và chuẩn bị dữ liệu.
+       Nội dung này nhằm xây dựng nền tảng lý thuyết và mô hình cho bài toán định tuyến tàu biển có xét thời tiết, cũng như cho thuật toán lai COA–RIME. Trước hết, nhóm tìm hiểu cơ chế tìm kiếm của COA và RIME để xác định phần nào có thể kết hợp với nhau. Tiếp theo, lộ trình tàu được biểu diễn bằng một chuỗi điểm đi qua trên biển. Mỗi lộ trình được đánh giá bằng một chi phí tổng hợp, gồm quãng đường, thời gian, nhiên liệu ước tính, CO₂ ước tính và các điều kiện an toàn cơ bản. Nếu lộ trình đi xuyên đất liền hoặc vào vùng bị loại, nó sẽ bị cộng thêm điểm phạt để thuật toán tránh những lộ trình này. Mô hình tàu giữ ở mức đơn giản, gồm một số thông số như tốc độ hành trình, mức tiêu hao nhiên liệu và hệ số phát thải, có tham khảo các nghiên cứu về nhiên liệu và lực cản. Phương án thực hiện là tổng hợp các công trình liên quan, đồng thời thu thập dữ liệu sóng, gió, dòng chảy (có thể tham khảo ERA5 hoặc Copernicus Marine) và bản đồ biển - đất liền (có thể tham khảo Natural Earth). Dữ liệu thời tiết giúp đánh giá từng đoạn hành trình thuận lợi hay bất lợi, còn bản đồ giúp kiểm tra lộ trình có hợp lệ hay không. Nhóm chọn một hoặc vài tuyến biển thử nghiệm với nhiều thời điểm khởi hành, rồi xử lý dữ liệu thành một bộ dữ liệu dùng chung cho các bước sau.
+Nội dung 2: Phát triển thuật toán và phần mềm tối ưu hóa.
+       Nội dung này tập trung vào việc cài đặt các thuật toán và xây dựng ứng dụng minh họa. Nhóm cài đặt COA và RIME riêng lẻ trong cùng một khung thực nghiệm, dùng chung cách biểu diễn và cách đánh giá lộ trình để việc so sánh được công bằng. Sau đó, nhóm xây dựng thuật toán lai COA–RIME. Hai thuật toán cùng làm việc trong một quá trình tìm kiếm, chẳng hạn chia quần thể, chia sẻ nghiệm tốt hoặc luân phiên các cách cập nhật, thay vì chạy COA xong rồi mới chuyển kết quả sang RIME. Nhóm cũng chọn một tuyến ngắn hoặc một thuật toán tìm đường cơ bản làm tuyến chuẩn, để cho thấy việc xét thời tiết và tối ưu bằng thuật toán mang lại lợi ích gì. Phương án thực hiện là viết ứng dụng web mô phỏng bằng Streamlit kết hợp bản đồ tương tác. Người dùng chọn điểm đi, điểm đến, thời điểm khởi hành, tàu mẫu và thuật toán, rồi xem lộ trình trên bản đồ cùng lớp thời tiết - hải dương và các chỉ số quãng đường, thời gian, nhiên liệu, CO₂ ước tính, mức cải thiện so với tuyến chuẩn.
+Nội dung 3: Thực nghiệm và so sánh hiệu năng thuật toán.
+       Nội dung này nhằm đánh giá xem thuật toán lai có thật sự tốt hơn hay không, qua các kịch bản có nhiều tuyến và nhiều thời điểm khởi hành. Tuyến chuẩn, COA, RIME và COA–RIME được chạy trong cùng điều kiện. Mỗi thuật toán chạy nhiều lần độc lập để xem kết quả có ổn định không. Kết quả được so sánh qua tính hợp lệ của lộ trình, quãng đường, thời gian, nhiên liệu, CO₂ ước tính, chi phí tổng hợp, thời gian chạy và tỷ lệ tiết kiệm so với tuyến chuẩn. Về so sánh với các cách làm khác, các phương pháp kinh điển như Isochrone, Dijkstra và A* là nền tảng của lĩnh vực này, nhưng dần không đáp ứng khi yêu cầu về độ chính xác và thời gian đến cảng cao hơn. Các nghiên cứu gần đây đã dùng A*, NSGA-II, học tăng cường hoặc BFOA ở trong nước, và NSGA-III cải tiến ở nước ngoài. Trong phạm vi tài liệu nhóm đã tập hợp, chưa thấy công trình nào dùng COA, RIME hay kết hợp hai thuật toán này. Vì vậy, điểm mới của đề tài là cho COA và RIME cùng làm việc trong một quá trình tìm kiếm. Ngoài ra, đề tài dùng một hàm chi phí tổng hợp thay vì tối ưu đa mục tiêu theo Pareto. Đây là lựa chọn để giữ phạm vi phù hợp với đề tài cấp trường.
+Nội dung 4: Thử nghiệm với dữ liệu điển hình và đánh giá khả năng ứng dụng.
+       Nội dung cuối cùng nhằm kiểm chứng giá trị của mô hình qua những tình huống mà thời tiết làm tuyến tối ưu khác tuyến ngắn nhất. Nhóm xây dựng các kịch bản có sóng lớn, gió ngược hoặc dòng chảy bất lợi, rồi so sánh trên cùng bản đồ tuyến ngắn nhất với tuyến xanh nhất. Nhóm đặc biệt chú ý những trường hợp tuyến dài hơn một chút nhưng nhiên liệu và CO₂ ước tính lại thấp hơn. Từ kết quả, đề tài phân tích mức tiết kiệm, những điều kiện mà thuật toán lai cho kết quả tốt và các hạn chế của mô hình. Các số liệu chỉ là ước tính từ mô hình, không khẳng định lượng phát thải thực của một tàu cụ thể. Ứng dụng chỉ dùng để mô phỏng, không dùng để dẫn đường thực tế. Nếu còn thời gian, nhóm bổ sung thanh thời gian, animation tàu di chuyển và biểu đồ so sánh chi phí giữa các thuật toán. Sau đề tài này, Q-learning có thể được phát triển để thuật toán tự chọn cơ chế tìm kiếm phù hợp theo từng giai đoạn tối ưu.
+13
+Cách tiếp cận, phương pháp nghiên cứu, kỹ thuật sử dụng
+(Luận cứ tiếp cận vấn đề nghiên cứu, thiết kế nghiên cứu, phương pháp nghiên cứu, kỹ thuật sẽ sử dụng gắn với từng nội dung chính của đề tài; so sánh với các phương pháp giải quyết tương tự khác và phân tích để làm rõ được tính mới, tính độc đáo, tính sáng tạo của đề tài)
+       Cách tiếp cận:
+Tiếp cận lý thuyết: Đề tài nghiên cứu hai thuật toán tối ưu COA và RIME, tập trung vào cách mỗi thuật toán tìm kiếm lời giải. Nhóm đọc các tài liệu gốc để hiểu thuật toán khám phá vùng nghiệm mới ở đâu và tinh chỉnh nghiệm tốt ở đâu. Song song đó, nhóm tìm hiểu các tài liệu về định tuyến tàu biển có xét thời tiết để biết vì sao gió, sóng và dòng chảy làm thay đổi mức tiêu hao nhiên liệu và thời gian hành trình. Mục tiêu của bước này là có nền tảng vừa đủ vững để xây dựng mô hình lộ trình và thuật toán lai.
+Phân tích lý thuyết: COA và RIME có cách tìm kiếm khác nhau nên mạnh yếu cũng khác nhau. Vì vậy, đề tài muốn cho hai thuật toán làm việc cùng nhau thay vì dùng riêng lẻ. Trong bài toán, lộ trình được biểu diễn bằng chuỗi điểm đi qua trên biển. Thời tiết - hải dương thay đổi theo vị trí và thời gian, nên cùng một lộ trình nhưng xuất phát ở hai thời điểm khác nhau có thể cho kết quả khác nhau. Do đó, hàm mục tiêu gom quãng đường, thời gian, nhiên liệu, CO₂ ước tính và các điều kiện an toàn thành một chi phí tổng hợp, có thêm điểm phạt cho lộ trình không hợp lệ.
+Phân tích so sánh: Đề tài so sánh bốn phương án trên cùng điều kiện: tuyến chuẩn, COA, RIME và COA–RIME. Tuyến chuẩn, tức tuyến ngắn hoặc thuật toán đường đi cơ bản, cho thấy lợi ích của việc xét thời tiết. Các phương pháp kinh điển như Isochrone, Dijkstra và A* là nền tảng của lĩnh vực này nhưng dần không đáp ứng khi yêu cầu về độ chính xác và thời gian đến cảng cao hơn. COA và RIME chạy riêng cho biết từng thuật toán làm được đến đâu, còn COA–RIME cho biết việc kết hợp có cải thiện thêm hay không. Cách so sánh này giúp xác định đúng đóng góp của thuật toán lai.
+Thiết kế mô hình: Hệ thống nhận điểm xuất phát, điểm đến, thời điểm khởi hành và cấu hình tàu mẫu từ người dùng. Sau đó hệ thống nạp dữ liệu thời tiết - hải dương và bản đồ, sinh các lộ trình ứng viên, đánh giá từng lộ trình rồi dùng thuật toán để cải thiện dần. Kết quả cuối cùng là một lộ trình đi được, tránh đất liền và các vùng không phù hợp, được so sánh với tuyến chuẩn. Mô hình tàu được giữ ở mức đơn giản. Đề tài không mô phỏng chi tiết vật lý tàu biển mà chỉ cần mô hình đủ hợp lý để so sánh các lộ trình với nhau.
+       Phương pháp nghiên cứu, kỹ thuật sử dụng:   
+Tìm hiểu nguyên lý COA và RIME:COA là thuật toán tối ưu lấy cảm hứng từ hành vi của tôm hùm đất, gồm tránh nóng, tranh hang và tìm thức ăn. RIME là thuật toán lấy cảm hứng từ quá trình hình thành băng sương. Cả hai bắt đầu từ một quần thể nghiệm, đánh giá từng nghiệm bằng hàm mục tiêu rồi cập nhật dần để tìm nghiệm tốt hơn. Điểm khác nhau nằm ở cách cập nhật, nên mỗi thuật toán có cách khám phá và tinh chỉnh riêng. Nhóm cài đặt từng thuật toán riêng trước để hiểu cách hoạt động, tạo mốc so sánh, rồi mới tính đến việc kết hợp.
+Mô hình hóa bài toán:Lộ trình tàu được biểu diễn bằng chuỗi điểm đi qua trên biển, đi từ điểm xuất phát đến điểm đến. Mỗi lộ trình được đánh giá theo bốn bước: kiểm tra có hợp lệ không, tính quãng đường và thời gian, ước tính nhiên liệu từ tốc độ cùng ảnh hưởng của gió, sóng, dòng chảy, rồi quy đổi ra CO₂ bằng hệ số phát thải. Các chỉ số này được gom thành một chi phí tổng hợp. Lộ trình đi xuyên đất liền hoặc vào vùng bị loại bị cộng điểm phạt để thuật toán tránh. Dữ liệu sóng, gió, dòng chảy có thể tham khảo ERA5 hoặc Copernicus Marine, còn bản đồ biển - đất liền có thể tham khảo Natural Earth.
+Phát triển mô hình:Thuật toán lai COA–RIME cho hai thuật toán cùng làm việc trong một quá trình tìm kiếm. Nhóm không chạy COA xong rồi chuyển kết quả sang RIME, mà thử các cách như chia quần thể, chia sẻ nghiệm tốt giữa hai nhóm hoặc luân phiên cách cập nhật. Nhờ vậy, nghiệm tốt của bên này có thể giúp bên kia tìm tiếp. Việc triển khai dùng ngôn ngữ Python, trong một khung thực nghiệm chung cho cả COA, RIME và COA–RIME. Ứng dụng web mô phỏng được xây dựng bằng Streamlit kết hợp bản đồ tương tác. Người dùng chọn hành trình, thời điểm khởi hành, tàu mẫu và thuật toán, rồi xem lộ trình cùng các chỉ số trên bản đồ.
+Kiểm thử và đánh giá:Nhóm xây dựng các kịch bản gồm một hoặc vài tuyến biển với nhiều thời điểm khởi hành, có cả điều kiện thời tiết thuận lợi lẫn bất lợi. Mỗi thuật toán chạy nhiều lần độc lập để xem kết quả có ổn định không. Các chỉ tiêu đánh giá gồm tính hợp lệ của lộ trình, quãng đường, thời gian, nhiên liệu, CO₂ ước tính, giá trị chi phí tổng hợp, thời gian chạy và tỷ lệ tiết kiệm so với tuyến chuẩn. Kết quả được trình bày thành bảng so sánh và hiển thị trực quan trên ứng dụng.
+       Tính mới, tính độc đáo, tính sáng tạo:
+Phương pháp mới: Đề tài kết hợp COA và RIME trong cùng một quá trình tìm kiếm để giải bài toán định tuyến tàu biển có xét thời tiết. Hai thuật toán không chạy nối tiếp mà tương tác với nhau ngay trong lúc tìm kiếm. Trong phạm vi tài liệu nhóm đã tập hợp, chưa thấy công trình nào dùng COA hay RIME, hoặc kết hợp cả hai, cho bài toán này.
+Giải pháp sáng tạo: Hàm mục tiêu không chỉ tìm tuyến ngắn nhất mà còn tính đến thời tiết, nhiên liệu và CO₂ ước tính. Nhờ vậy, đề tài có thể chỉ ra những trường hợp tuyến dài hơn một chút nhưng lại "xanh" hơn tuyến ngắn nhất. Ứng dụng web cho phép đặt hai hay nhiều tuyến cạnh nhau trên cùng bản đồ, để người xem thấy trực tiếp tác động của thời tiết thay vì chỉ đọc bảng số liệu.
+Ứng dụng thực tiễn: Kết quả của đề tài là một mô hình và ứng dụng mô phỏng, dùng để minh họa và so sánh các lộ trình, không dùng để dẫn đường tàu thực tế. Các con số nhiên liệu và CO₂ chỉ là ước tính từ mô hình. Dù vậy, đây là nền tảng để phát triển tiếp. Ở giai đoạn sau, nhóm có thể dùng Q-learning để thuật toán tự chọn cách tìm kiếm phù hợp.
+14
+Phương án phối hợp với các tổ chức nghiên cứu và cơ sở sản xuất trong nước (nếu có)
+(Trình bày phương án phối hợp: tên các tổ chức phối hợp chính tham gia thực hiện đề tài và nội dung công việc tham gia trong đề tài, kể cả các cơ sở sản xuất hoặc những người sử dụng kết quả nghiên cứu; khả năng đóng góp về nhân lực, tài chính, cơ sở hạ tầng-nếu có). 
+       ………………………………………………………………………………………….
+       ………………………………………………………………………………………….
+15
+Phương án hợp tác quốc tế (nếu có)
+(Trình bày rõ phương án phối hợp: tên đối tác nước ngoài; nội dung đã hợp tác- đối với đối tác đã có hợp tác từ trước; nội dung cần hợp tác trong khuôn khổ đề tài; hình thức thực hiện. Phân tích rõ lý do cần hợp tác và dự kiến kết quả hợp tác, tác động của hợp tác đối với kết quả của đề tài )
+       ………………………………………………………………………………………….
+       ………………………………………………………………………………………….
+16
+Tiến độ thực hiện
+Các nội dung, công việc chủ yếu cần được thực hiện; các mốc đánh giá chủ yếu
+ Kết quả phải đạt    
+Thời gian (bắt đầu, kết thúc)
+Cá nhân, tổ chức thực hiện*
+Dự kiến kinh phí
+(1)
+(2)
+(3)
+(4)
+(5)
+(6)
+1
+Nội dung 1: Nghiên cứu và xây dựng thuật toán lai COA–RIME
+Mô hình COA–RIME hoàn chỉnh, báo cáo lý thuyết, prototype  Python
+01/12/2026 – 28/02/2027
+Đặng Long Ngũ, Nguyễn Trần Như Nguyệt, Nguyễn Phương Thùy
+4.600.000
+- Công việc 1: Nghiên cứu cơ chế tìm kiếm của COA và RIME
+Hiểu rõ 3 giai đoạn (tránh nóng, tranh hang, kiếm ăn) của COA và cơ chế soft-rime, hard-rime của RIME; ưu điểm, hạn chế; chọn hướng lai
+01/12 – 15/12/2026
+Đặng Long Ngũ, Nguyễn Trần Như Nguyệt, Nguyễn Phương Thùy
+1.000.000
+- Công việc 2: Thiết kế cách biểu diễn lộ trình và cơ chế lai
+Lộ trình dạng chuỗi waypoint; quy tắc trao đổi nghiệm giữa COA và RIME (chia quần thể, chia sẻ nghiệm tốt hoặc luân phiên cập nhật)
+16/12 – 31/12/2026
+Đặng Long Ngũ, Nguyễn Trần Như Nguyệt
+1.000.000
+- Công việc 3: Xây dựng mô hình COA–RIME
+Sơ đồ các bước: khởi tạo, cập nhật bằng COA, cập nhật bằng RIME, chia sẻ nghiệm tốt; điều kiện dừng
+01/01 – 20/01/2027
+Đặng Long Ngũ, Nguyễn Trần Như Nguyệt
+1.100.000
+- Công việc 4: Cài đặt prototype COA, RIME, COA–RIME bằng Python
+Prototype chạy được trên tuyến thử nghiệm đơn giản
+21/01 – 28/02/2027
+Đặng Long Ngũ, Nguyễn Trần Như Nguyệt, Nguyễn Phương Thùy
+1.500.000
+2
+Nội dung 2: Chuẩn bị dữ liệu thời tiết - hải dương và xây dựng chương trình đánh giá lộ trình
+Bộ dữ liệu tiền xử lý, chương trình đánh giá lộ trình, tuyến chuẩn
+01/03/2027 – 31/05/2027
+Đặng Long Ngũ, Nguyễn Trần Như Nguyệt, Nguyễn Phương Thùy
+5.400.000
+- Công việc 1: Thu thập và chuẩn hóa dữ liệu sóng, gió, dòng chảy, bản đồ biển - đất liền
+Bộ dữ liệu sóng, gió, dòng chảy cho 2 tuyến thử nghiệm; bản đồ phân biệt biển - đất liền
+01/03 – 20/03/2027
+Nguyễn Phương Thùy, Nguyễn Trần Như Nguyệt
+1.800.000
+- Công việc 2: Xây dựng chương trình đánh giá lộ trình
+Kiểm tra lộ trình đi xuyên đất liền; tính quãng đường, thời gian, nhiên liệu, CO₂; chi phí tổng hợp có điểm phạt
+21/03 – 20/04/2027
+Đặng Long Ngũ, Nguyễn Phương Thùy
+1.800.000
+- Công việc 3: Cài đặt tuyến chuẩn và ghép chương trình đánh giá vào COA, RIME, COA-RIME
+Tuyến chuẩn (tuyến ngắn nhất); 3 thuật toán chạy được trên dữ liệu của 2 tuyến
+21/04 – 31/05/2027
+Đặng Long Ngũ, Nguyễn Trần Như Nguyệt, Nguyễn Phương Thùy
+1.800.000
+3
+Nội dung 3: Thực nghiệm và đánh giá hiệu năng
+Bảng so sánh kết quả, biểu đồ, phân tích độ ổn định
+01/06/2027 – 31/08/2027
+Đặng Long Ngũ, Nguyễn Trần Như Nguyệt, Nguyễn Phương Thùy
+5.200.000
+- Công việc 1: Thiết kế kịch bản thử nghiệm
+6 kịch bản (2 tuyến × 3 mức thời tiết: thuận lợi, trung bình, bất lợi), có trường hợp sóng lớn, gió ngược, dòng chảy bất lợi; cấu hình chung (quần thể, số vòng lặp, seed)
+01/06 – 15/06/2027
+Đặng Long Ngũ, Nguyễn Phương Thùy
+1.200.000
+- Công việc 2: Chạy tuyến chuẩn, COA, RIME, COA–RIME
+Đồ thị hội tụ; số liệu thô nhiều lần chạy độc lập mỗi thuật toán (mỗi lần một seed khác nhau)
+16/06 – 20/07/2027
+Đặng Long Ngũ, Nguyễn Trần Như Nguyệt
+1.400.000
+- Công việc 3: Thu thập các chỉ tiêu đánh giá
+Bảng trung bình ± độ lệch chuẩn, tốt nhất, kém nhất của chi phí tổng hợp; quãng đường, thời gian, nhiên liệu, CO₂, thời gian chạy
+21/07 – 10/08/2027
+Nguyễn Trần Như Nguyệt, Nguyễn Phương Thùy
+1.200.000
+- Công việc 4: Phân tích kết quả, so sánh tuyến ngắn nhất với tuyến xanh nhất
+Biểu đồ so sánh 4 phương án; tỷ lệ tiết kiệm nhiên liệu và CO₂ so với tuyến chuẩn; nhận xét hạn chế của mô hình
+11/08 – 31/08/2027
+Đặng Long Ngũ, Nguyễn Trần Như Nguyệt, Nguyễn Phương Thùy
+1.000.000
+4
+Nội dung 4: Xây dựng ứng dụng web minh họa và hoàn thiện báo cáo
+Web demo báo cáo tổng kết, bản thảo bài báo
+01/09/2027 – 30/11/2027
+Đặng Long Ngũ, Nguyễn Trần Như Nguyệt, Nguyễn Phương Thùy
+5.500.000
+Nội dung 4.1: Khối xử lý trong ứng dụng
+Bộ xử lý nhận cấu hình hành trình, gọi thuật toán, trả kết quả lộ trình
+01/09/2027 – 30/09/2027
+Đặng Long Ngũ, Nguyễn Phương Thùy
+1.800.000
+- Công việc 1: Phân tích yêu cầu và thiết kế kiến trúc ứng dụng
+Tài liệu yêu cầu; sơ đồ kiến trúc (Streamlit kết hợp bản đồ tương tác)
+01/09 – 08/09/2027
+Đặng Long Ngũ, Nguyễn Phương Thùy
+500.000
+- Công việc 2: Tích hợp thuật toán COA–RIME vào ứng dụng
+Thư viện gọi COA, RIME, COA–RIME và tuyến chuẩn; kiểm thử từng chức năng
+09/09 – 22/09/2027
+Đặng Long Ngũ
+700.000
+- Công việc 3: Xây dựng chức năng nhập cấu hình hành trình
+Nhận điểm đi, điểm đến, thời điểm khởi hành, tàu mẫu, thuật toán; kiểm tra dữ liệu nhập
+23/09 – 30/09/2027
+Nguyễn Phương Thùy
+600.000
+Nội dung 4.2: Giao diện & trải nghiệm sử dụng (UI/UX hiển thị lộ trình, lớp thời tiết, chỉ số)
+Giao diện hiển thị 4 tuyến, lớp thời tiết và bảng chỉ số trên bản đồ
+01/10/2027 – 05/11/2027
+Đặng Long Ngũ, Nguyễn Trần Như Nguyệt
+2.200.000
+- Công việc 1: Thiết kế bố cục giao diện
+Bố cục 2 phần (bảng điều khiển; bản đồ và bảng chỉ số); sơ đồ điều hướng
+01/10 – 08/10/2027
+Nguyễn Trần Như Nguyệt
+500.000
+- Công việc 2: Thiết kế giao diện dễ dùng
+Quy trình chọn hành trình → chạy → xem kết quả đúng; sơ đồ điều hướng
+09/10 – 16/10/2027
+Đặng Long Ngũ, Nguyễn Trần Như Nguyệt
+500.000
+- Công việc 3: Hiển thị lộ trình, lớp thời tiết, chỉ số & cho tải kết quả
+Bản đồ 4 tuyến ,lớp sóng/gió/dòng chảy theo màu hoặc ký hiệu; bảng Distance, Travel Time, Fuel, Estimated CO₂, Saving; xuất PNG và CSV/JSON; lưu log seed/timestamp
+17/10 – 31/10/2027
+Đặng Long Ngũ, Nguyễn Trần Như Nguyệt
+700.000
+- Công việc 4: Kiểm thử, hoàn thiện web demo & viết tài liệu hướng dẫn
+Có kịch bản kiểm thử; báo cáo lỗi và hiệu; tài liệu cài đặt và sử dụng; web demo ổn định
+01/11 – 10/11/2027
+Đặng Long Ngũ, Nguyễn Trần Như Nguyệt
+500.000
+Nội dung 4.3: Báo cáo tổng kết & công bố nghiên cứu
+Báo cáo tổng kết; poster; bài báo.
+06/11/2027 – 30/11/2027
+Đặng Long Ngũ, Nguyễn Trần Như Nguyệt, Nguyễn Phương Thùy
+1.500.000
+- Công việc 1: Viết báo cáo tổng kết và hoàn thiện hồ sơ
+Báo cáo tổng kết đề tài; phụ lục số liệu thực nghiệm
+11/11 – 22/11/2027
+Đặng Long Ngũ, Nguyễn Trần Như Nguyệt, Nguyễn Phương Thùy
+750.000
+- Công việc 2: Viết báo cáo tổng kết và hoàn thiện hồ sơ
+Poster báo cáo, bài báo đăng kỷ yếu hội nghị, biên bản tham gia
+23/11 – 30/11/2027
+Đặng Long Ngũ, Nguyễn Trần Như Nguyệt, Nguyễn Phương Thùy
+750.000
+5
+Thù lao chủ nhiệm và thư ký khoa học 
+Điều phối, quản lý tiến độ, tổng hợp hồ sơ và công tác thư ký khoa học
+01/12/2026 – 30/11/2027 
+Đặng Long Ngũ; Nguyễn Trần Như Nguyệt 
+3.300.000 
+6
+Chi khác: in ấn, photocopy, đóng quyển báo cáo và hồ sơ nghiệm thu 
+Báo cáo, poster, tài liệu hướng dẫn và hồ sơ nghiệm thu được in, đóng quyển. 
+01/09/2027 – 30/11/2027 
+Đặng Long Ngũ; Nguyễn Trần Như Nguyệt; Nguyễn Phương Thùy 
+1.000.000 
+TỔNG CỘNG 
+25.000.000 
+* Chỉ ghi những cá nhân có tên tại Mục 6.
+III. SẢN PHẨM KH&CN CỦA ĐỀ TÀI
+17
+Sản phẩm KH&CN chính của đề tài và yêu cầu chất lượng cần đạt (Liệt kê theo dạng sản phẩm) 
+Dạng  I: Bài báo; Sách chuyên khảo; và các sản phẩm khác
+Số TT
+Tên sản phẩm
+Yêu cầu khoa học cần đạt
+Dự kiến nơi công bố (Tạp chí, Nhà xuất bản)
+Ghi chú
+(1)
+(2)
+(3)
+(4)
+(5)
+1
+01 bài báo khoa học
+Bài báo được đăng hoặc ở trạng thái chấp nhận đăng trên tạp chí/ hội thảo trong hoặc ngoài nước có chỉ số ISSN/ISBN do chủ nhiệm đề tài là tác giả chính
+Tạp chí/hội nghị, hội thảo trong hoặc ngoài nước có chỉ số ISBN/ISSN
+2
+Tham gia các cuộc thi sinh viên nghiên cứu khoa học cấp Tường, cấp Thành phố/Bộ.
+Sinh viên được hướng dẫn tham gia cuộc thi SVNCKH
+Cấp Trường, cấp Thành phố/Bộ.
+Dạng II: Nguyên lý ứng dụng; Phương pháp; Tiêu chuẩn; Quy phạm; Phần mềm máy tính; Bản vẽ thiết kế; Quy trình công nghệ; Sơ đồ, bản đồ; Số liệu, Cơ sở dữ liệu; Báo cáo phân tích; Tài liệu dự báo (phương pháp, quy trình, mơ hình,...); Đề án, qui hoạch; Luận chứng kinh tế-kỹ thuật, Báo cáo nghiên cứu khả thi và các sản phẩm khác
+TT
+Tên sản phẩm
+Yêu cầu khoa học cần đạt
+Ghi chú
+(1)
+(2)
+(3)
+(4)
+1
+Ứng dụng web demo hỗ trợ mô phỏng và định tuyến hàng hải thích ứng thời tiết bằng thuật toán lai COA–RIME
+Hiệu năng định lượng: Tối ưu lộ trình rõ qua việc giảm mức tiêu hao nhiên liệu và phát thải CO₂ ước tính so với tuyến chuẩn (Great Circle) cùng các thuật toán thành phần (COA, RIME) trên cùng kịch bản; ghi nhận thời gian chạy và tốc độ hội tụ.
+Độ ổn định khi vận hành: Kiểm thử qua nhiều tình huống biển khác nhau (biển lặng, sóng gió vừa, thời tiết bất lợi/bão), tính toán thống kê mức trung bình  SD qua nhiều lần chạy độc lập (khác random seed ).
+Chức năng web demo (Streamlit/Python): Cho phép chọn điểm đi, điểm đến, thông số tàu mẫu, thời gian khởi hành và tùy chỉnh tham số tìm kiếm; vẽ lộ trình đè lên bản đồ thời tiết động (sóng, gió, dòng chảy); hiển thị đồ thị hội tụ; xuất hình ảnh tuyến (PNG) và tệp dữ liệu chi tiết CSV/JSON (quãng đường, thời gian, nhiên liệu, CO₂, tỷ lệ tiết kiệm, log seed/timestamp) kèm tài liệu hướng dẫn chạy.
+2
+Báo cáo tổng kết nguyên lý, mô hình toán và đánh giá thực nghiệm thuật toán lai COA–RIME cho bài toán định tuyến tàu biển (kèm đối chứng)
+Cơ sở lý thuyết và xây dựng mô hình: Trình bày nguyên lý hoạt động của COA và RIME, cơ chế lai ghép giữa hai thuật toán; xây dựng mô hình tối ưu lộ trình có xét đến quãng đường, thời gian hành trình, mức tiêu thụ nhiên liệu, CO₂ và ràng buộc an toàn hàng hải (tránh đất liền, giới hạn sóng gió).
+Thực nghiệm và đánh giá đối sánh: So sánh tuyến chuẩn, COA, RIME và COA–RIME trên cùng tập dữ liệu; đánh giá quãng đường, thời gian, nhiên liệu, lượng CO₂ phát thải ước tính, tổng chi phí và khả năng hội tụ; tổng hợp kết quả qua bảng số liệu, đồ thị hội tụ và hình ảnh trực quan lộ trình.
+Dữ liệu và khả năng tái lập kết quả: Cung cấp nhật ký thử nghiệm (seed, timestamp), bảng tham số thiết lập, danh mục nguồn dữ liệu khí tượng hải văn sử dụng, mã nguồn Python và tài liệu hướng dẫn thực thi.
+17.1 Trình độ khoa học của sản phẩm (Dạng I & II) so với các sản phẩm tương tự hiện có (Làm rõ cơ sở khoa học và thực tiễn để xác định các yêu cầu khoa học cần đạt của các sản phẩm của đề tài)
+       Các sản phẩm của đề tài được xây dựng trên cơ sở kế thừa các phương pháp tối ưu hóa hiện đại và áp dụng vào bài toán định tuyến tàu biển thích ứng thời tiết (Ship Weather Routing), trong đó xem xét ảnh hưởng của điều kiện thời tiết - hải dương đến lộ trình, mức tiêu thụ nhiên liệu và lượng phát thải CO₂ ước tính.
+       Đối với sản phẩm Dạng I (bài báo khoa học), đề tài tập trung nghiên cứu mô hình thuật toán lai COA–RIME cho bài toán tối ưu lộ trình hàng hải. Các phương pháp trước đây như Dijkstra, A*, Isochrone và các thuật toán metaheuristic như GA, PSO đều có những ưu điểm và hạn chế riêng trong tìm kiếm và tối ưu lộ trình. Trên cơ sở đó, đề tài nghiên cứu kết hợp khả năng khám phá không gian nghiệm của COA với khả năng khai thác, tinh chỉnh nghiệm của RIME. Hiệu quả thuật toán lai sẽ được đánh giá thông qua thực nghiệm so sánh với COA, RIME và tuyến đường chuẩn trên cùng điều kiện dữ liệu và ngân sách tính toán.
+       Đối với sản phẩm Dạng II, bao gồm báo cáo tổng hợp mô hình và ứng dụng web demo, trình độ khoa học được thể hiện ở cả khía cạnh mô hình hóa và khả năng triển khai thử nghiệm.
+       Về mặt lý thuyết và mô hình hóa, đề tài xây dựng hàm mục tiêu tổng hợp có xét đồng thời quãng đường, thời gian hành trình, mức tiêu thụ nhiên liệu (FOC) và lượng CO₂ phát thải ước tính, kết hợp với các ràng buộc an toàn hàng hải như tránh vùng đất liền và giới hạn điều kiện sóng, gió. Mô hình sử dụng đồng thời các thông tin về gió, sóng và dòng hải lưu để đánh giá điều kiện môi trường dọc theo lộ trình. Dữ liệu khí tượng - hải văn từ các nguồn như ERA5 và Copernicus Marine được sử dụng làm đầu vào cho quá trình đánh giá và tối ưu lộ trình.
+       Về mặt ứng dụng, phần mềm web demo được phát triển bằng Python/Streamlit nhằm trực quan hóa quá trình tối ưu và kết quả lộ trình trên bản đồ. Ứng dụng dự kiến cho phép thiết lập điểm xuất phát, điểm đến, thời điểm khởi hành và một số thông số của tàu; đồng thời hiển thị lộ trình, đường cong hội tụ và các chỉ tiêu như quãng đường, thời gian, nhiên liệu và CO₂ phát thải ước tính. Kết quả có thể được xuất dưới dạng dữ liệu CSV/JSON và hình ảnh bản đồ để phục vụ phân tích và đối sánh giữa các phương pháp.
+       Ngoài ra, mã nguồn thuật toán, mô hình đánh giá và các tham số thực nghiệm được tổ chức thống nhất, có lưu thông tin cấu hình và kết quả của các lần chạy độc lập nhằm hỗ trợ kiểm tra và đánh giá độ ổn định của phương pháp. Việc thực hiện nhiều lần chạy độc lập và ghi nhận thời gian thực thi cũng là cơ sở để đánh giá tính ổn định và hiệu quả tính toán của thuật toán.
+       Như vậy, yêu cầu khoa học của các sản phẩm được xác định theo hướng xây dựng được một phương pháp tối ưu lộ trình dựa trên COA–RIME, kết hợp với mô hình đánh giá có xét đến các yếu tố thời tiết - hải dương và các chỉ tiêu nhiên liệu, thời gian, phát thải. Trình độ của sản phẩm sẽ được xác định thông qua kết quả thực nghiệm đối sánh về chất lượng nghiệm, khả năng hội tụ, độ ổn định và thời gian tính toán, thay vì giả định trước mức độ vượt trội của phương pháp.
+Dạng III: Mẫu (model, maket); Sản phẩm (là hàng hoá, có thể được tiêu thụ trên thị trường); Vật liệu; Thiết bị, máy móc; Dây chuyền công nghệ; Giống cây trồng; Giống vật nuôi và các loại khác;
+Số TT
+Tên sản phẩm cụ thể và chỉ tiêu chất lượng chủ yếu của sản phẩm
+Đơn vị đo
+Mức chất lượng
+Dự kiến số lượng/quy mô sản phẩm tạo ra
+Cần đạt
+Mẫu tương tự
+(theo các tiêu chuẩn mới nhất)
+Trong nước
+Thế giới
+(1)
+(2)
+(3)
+(4)
+(5)
+(6)
+(7)
+17.2  Mức chất lượng các sản phẩm (Dạng III) so với các sản phẩm tương tự trong nước và nước ngoài (Làm rõ cơ sở khoa học và thực tiễn để xác định các chỉ tiêu về chất lượng cần đạt của các sản phẩm của đề tài)
+17.3  Sản phẩm dự kiến đăng ký bảo hộ quyền sở hữu công nghiệp, sáng chế/giải pháp hữu ích:
+Chưa có dự kiến đăng ký sở hữu trí tuệ
+18
+Khả năng ứng dụng và phương thức chuyển giao kết quả nghiên cứu
+Dùng để học tập, nghiên cứu và minh họa tại các trường, nhóm nghiên cứu về tối ưu hóa metaheuristic và hàng hải.
+Làm nền để phát triển công cụ tham khảo, giúp so sánh các lộ trình tiết kiệm nhiên liệu cho doanh nghiệp vận tải biển.
+Mở rộng thêm tuyến, dữ liệu thực và cơ chế chọn toán tử thích nghi bằng Q-learning ở giai đoạn sau.
+          Kết quả của đề tài vừa đóng góp về mặt lý thuyết cho lĩnh vực tối ưu hóa và định tuyến tàu biển, vừa có giá trị minh họa thực tế cho hàng hải xanh. Mô hình cho phép so sánh các lộ trình theo quãng đường, thời gian, nhiên liệu và CO₂ ước tính, qua đó thấy thời tiết làm thay đổi tuyến tối ưu như thế nào. Ứng dụng web được xây dựng cho phép chọn hành trình, thời điểm khởi hành, tàu mẫu và thuật toán, rồi xem lộ trình cùng các chỉ số. Kết quả hiện ở mức mô phỏng, chưa dùng để dẫn đường tàu thực tế. Dưới đây là các phương thức ứng dụng và chuyển giao của hệ thống tối ưu hóa dựa trên thuật toán lai COA–RIME:
+Ứng dụng trong các tổ chức: Các doanh nghiệp vận tải biển và đơn vị quản lý khai thác tàu có thể dùng hệ thống như một công cụ tham khảo để so sánh các lộ trình theo nhiên liệu và CO₂ ước tính.
+Nền tảng trực tuyến: Ứng dụng web chạy bằng Streamlit kết hợp bản đồ tương tác. Người dùng nhập điểm xuất phát, điểm đến, thời điểm khởi hành, tàu mẫu và thuật toán. Hệ thống hiển thị lộ trình trên bản đồ cùng lớp sóng, gió, dòng chảy và các chỉ số, đồng thời cho phép so sánh nhiều tuyến trên cùng một bản đồ.
+Hỗ trợ ra quyết định: Hệ thống giúp người xem so sánh "tuyến ngắn nhất" với "tuyến xanh nhất", và thấy kết quả thay đổi thế nào khi đổi thời điểm khởi hành. Từ đó có thể chọn lộ trình cân bằng giữa quãng đường, thời gian và mức tiêu hao nhiên liệu.
+Ứng dụng trong nghiên cứu khoa học: Khung thực nghiệm chung cho COA, RIME và COA–RIME có thể dùng lại để thử các thuật toán metaheuristic khác. Bộ dữ liệu đã tiền xử lý và các kịch bản thử nghiệm cũng là nền cho các nghiên cứu tiếp theo về định tuyến tàu biển.
+Phương thức chuyển giao:
+Chia sẻ mã nguồn và tài liệu: Bàn giao mã nguồn, ứng dụng web, bộ dữ liệu tiền xử lý và báo cáo cho Khoa Công nghệ thông tin và các nhóm nghiên cứu có nhu cầu, theo quy định về sở hữu trí tuệ của nhà trường.
+Hợp tác thử nghiệm: Nếu có điều kiện, phối hợp với đơn vị hàng hải hoặc cơ sở đào tạo để thử mô hình với số liệu tàu thực tế, từ đó đánh giá và hoàn thiện.
+Hướng dẫn sử dụng: Cung cấp tài liệu hướng dẫn cài đặt và sử dụng, gồm cách chọn hành trình, cấu hình tham số và đọc kết quả.
+Kịch bản ứng dụng:
+So sánh lộ trình: Dùng ứng dụng để nhanh chóng xác định lộ trình tiết kiệm nhiên liệu trong các điều kiện thời tiết khác nhau.
+Minh họa giảng dạy: Dùng trong học phần hoặc buổi báo cáo để cho thấy tác động của thời tiết lên lộ trình và cách các thuật toán tìm kiếm hoạt động.
+Nền cho hệ thống lớn hơn: Phát triển tiếp bằng dữ liệu thời tiết thực, mô hình tàu chi tiết hơn và cơ chế chọn toán tử thích nghi.
+19
+Phạm vi và địa chỉ (dự kiến) ứng dụng các kết quả của đề tài
+Phạm vi: 
+–   Ứng dụng trong bài toán định tuyến tàu biển thích ứng thời tiết (Ship Weather Routing), logistics vận tải biển và các bài toán tối ưu tổ hợp; đóng vai trò công cụ hỗ trợ so sánh, đánh giá các kịch bản lộ trình nhằm ước tính lượng nhiên liệu tiêu thụ và mức phát thải khí nhà kính. 
+–   Phần mềm web demo vận hành ở mức mô phỏng dựa trên dữ liệu khí tượng – hải văn mẫu (ERA5, Copernicus Marine) cùng bản đồ ranh giới bờ (Natural Earth); hệ thống thử nghiệm trên môi trường máy tính cá nhân (localhost/Docker), không dùng để điều hướng tàu ngoài thực tế.
+Địa chỉ (dự kiến) triển khai các kết quả của đề tài: 
+–   Trường Đại học Công Thương TP.HCM (Khoa Công nghệ thông tin HUIT). 
+–   Các nhóm nghiên cứu, cơ sở đào tạo chuyên ngành Công nghệ thông tin, Khoa học dữ liệu, Logistics và Kỹ thuật Hàng hải có nhu cầu tham khảo mã nguồn hoặc sử dụng làm học liệu thực nghiệm.
+20
+Tác động và lợi ích mang lại của kết quả nghiên cứu
+Hiệu quả tối ưu hóa: So sánh lộ trình theo cự ly, thời gian, mức tiêu hao nhiên liệu và lượng phát thải CO₂ ước tính giữa tuyến đường ngắn nhất (Great Circle), COA, RIME và COA–RIME trên cùng kịch bản thử nghiệm.
+Độ ổn định của kết quả: Đánh giá kết quả qua nhiều lần chạy độc lập trong các điều kiện thời tiết khác nhau; sử dụng giá trị trung bình ± SD để xem xét mức độ ổn định của thuật toán.
+Khả năng hội tụ: Theo dõi quá trình hội tụ của COA, RIME và COA–RIME để đánh giá khả năng tìm kiếm và cải thiện nghiệm trong quá trình tối ưu hóa.
+Giá trị thực tiễn của tuyến xanh: Minh họa các trường hợp lộ trình có cự ly địa lý lớn hơn nhưng có thể cho mức tiêu hao nhiên liệu và phát thải CO₂ ước tính thấp hơn tuyến ngắn nhất do ảnh hưởng của gió, sóng và dòng chảy.
+Khả năng tái lập và sử dụng: Cung cấp mã nguồn Python, ứng dụng web demo và tài liệu hướng dẫn; hỗ trợ trực quan hóa lộ trình, theo dõi kết quả hội tụ và xuất dữ liệu phục vụ đối sánh.
+Phục vụ học tập và nghiên cứu tiếp nối: Làm học liệu mô phỏng cho các nội dung về Tối ưu hóa, Trí tuệ nhân tạo và định tuyến hàng hải; tạo cơ sở để tiếp tục thử nghiệm với dữ liệu thời tiết thực tế, mô hình tàu chi tiết hơn và các phương pháp tối ưu nâng cao.
+IV. NHU CẦU KINH PHÍ THỰC HIỆN NHIỆM VỤ VÀ NGUỒN KINH PHÍ  (Giải trình chi tiết trong phụ lục kèm theo)
+Đơn vị tính:  đồng
+20
+Kinh phí thực hiện đề tài phân theo các khoản chi
+Nguồn kinh phí
+Tổng số
+Trong đó
+Trả công lao động trực tiếp
+Nguyên, vật liệu, năng lượng
+Thiết bị, máy móc
+Chi khác
+1
+2
+3
+4
+5
+6
+7
+Tổng kinh phí
+25
+24
+0
+0
+1
+Trong đó:
+1
+Kinh phí Trường
+25
+24
+0
+0
+1
+Trong đó:
++ Kinh phí khoán chi
+25
+24
+0
+0
+1
++ Kinh phí không khoán chi
+0
+0
+0
+0
+0
+2
+Nguồn khác
+0
+0
+0
+0
+0
+Thành phố Hồ Chí Minh, ngày     tháng      năm        
+CHỦ NHIỆM ĐỀ TÀI                        NGƯỜI HƯỚNG DẪN              
+ĐƠN VỊ CHỦ TRÌ ĐỀ TÀI
+Thành phố Hồ Chí Minh, ngày      tháng       năm
+CƠ QUAN QUẢN LÝ ĐỀ TÀI
+KT. HIỆU TRƯỞNG
+PHÓ HIỆU TRƯỞNG
+(Họ, tên và chữ ký, đóng dấu)3
+PGS.TS. Lê Thị Hồng Ánh
+PHÒNG KHTC
+(Họ, tên và chữ ký) 3
+PHÒNG KHCN
+(Họ, tên và chữ ký) 3
+PGS.TS. Hồ Văn Khương
+Phụ lục
+DỰ TOÁN KINH PHÍ ĐỀ TÀI 
+                                                                                                                                                                                                                                                                                               Đơn vị: đồng
+TT
+Nội dung các khoản chi
+Tổng số
+Nguồn vốn
+Kinh phí
+Tỷ lệ (%)
+Nguồn thu của Trường
+Tổng số
+Kinh phí 
+khoán chi 
+Kinh phí
+không khoán chi
+1
+2
+3
+4
+5=(6+7)
+6
+7
+1
+Trả công lao động trực tiếp 
+24.000.000 
+96,00% 
+24.000.000 
+24.000.000 
+0
+1.1
+Nội dung 1: Nghiên cứu và xây dựng thuật toán lai COA–RIME
+4.600.000
+18,40%
+4.600.000
+4.600.000
+0
+1.2
+Nội dung 2: Chuẩn bị dữ liệu thời tiết - hải dương và xây dựng chương trình đánh giá lộ trình
+5.400.000
+21,60%
+5.400.000
+5.400.000
+0
+1.3
+Nội dung 3: Thực nghiệm và đánh giá hiệu năng
+5.200.000
+20,80%
+5.200.000
+5.200.000
+0
+1.4
+Nội dung 4: Xây dựng ứng dụng web minh họa và hoàn thiện báo cáo
+5.500.000
+22,00%
+5.500.000
+5.500.000
+0
+1.5
+Thù lao chủ nhiệm và thư ký khoa học
+3.300.000 
+13,20% 
+3.300.000 
+3.300.000 
+0
+2
+Chi khác
+1.000.000 
+4,00% 
+1.000.000 
+1.000.000 
+0
+2.1
+In ấn, photo tài liệu
+1.000.000 
+4,00% 
+1.000.000 
+1.000.000 
+0
+ 
+Tổng cộng:
+25.000.000
+100%
+25.000.000
+25.000.000
+0
+GIẢI TRÌNH CÁC KHOẢN CHI
+Khoản 1a.  Công lao động trực tiếp
+Định mức thù lao tháng của chủ nhiệm (DMCN):
+        5.000.000 
+ đồng
+Số TT
+Nội dung công việc
+Hệ số lao động khoa học
+Số người trong nhóm chức danh
+Định mức thù lao tháng của chủ nhiệm (DMCN)(đồng)
+Tổng số tháng quy đổi của chức danh/nhóm chức danh
+ Tổng thù lao thực hiện nhiệm vụ(đồng) 
+1
+2
+3
+4
+5
+6
+ 7=3x5x6 
+I
+Xây dựng thuyết minh nhiệm vụ
+Nội dung công việc này chủ nhiệm và thư ký khoa học của nhiệm vụ thực hiện, đã được tính trong thù lao của chủ nhiệm và thư ký khoa học, không tính thù lao riêng.
+II
+Nội dung nghiên cứu
+ 
+ 
+ 
+ 
+ 
+1
+Nội dung 1: Nghiên cứu và xây dựng thuật toán lai COA–RIME
+3,80
+4.600.000
+1.1
+Công việc 1: Nghiên cứu cơ chế tìm kiếm của COA và RIME
+0,80
+1.000.000
+1.1.1
+Thù lao thành viên chính
+0,4
+1
+5.000.000
+0,20
+400.000
+ 
+Đặng Long Ngũ
+0,4
+1
+5.000.000
+0,20
+400.000
+1.1.2
+Thù lao nhóm 02 thành viên
+0,2
+2
+5.000.000
+0,60
+600.000
+ 
+Nguyễn Trần Như Nguyệt
+0,2
+1
+5.000.000
+0,30
+300.000
+ 
+Nguyễn Phương Thùy
+0,2
+1
+5.000.000
+0,30
+300.000
+1.2
+Công việc 2: Thiết kế cách biểu diễn lộ trình và cơ chế lai
+0,80
+1.000.000
+1.2.1 
+Thù lao thành viên chính
+0,4
+1
+5.000.000
+0,20
+400.000
+ 
+Đặng Long Ngũ
+0,4
+1
+5.000.000
+0,20
+400.000
+1.2.2
+Thù lao nhóm 02 thành viên
+0,2
+2
+5.000.000
+0,60
+600.000
+ 
+Nguyễn Trần Như Nguyệt
+0,2
+1
+5.000.000
+0,30
+300.000
+ 
+Nguyễn Phương Thùy
+0,2
+1
+5.000.000
+0,30
+300.000
+1.3
+Công việc 3: Xây dựng mô hình COA–RIME
+0,85
+1.100.000
+1.3.1 
+Thù lao thành viên chính
+0,4
+1
+5.000.000
+0,25
+500.000
+ 
+Đặng Long Ngũ
+0,4
+1
+5.000.000
+0,25
+500.000
+1.3.2
+Thù lao nhóm 02 thành viên
+0,2
+2
+5.000.000
+0,60
+600.000
+Nguyễn Trần Như Nguyệt
+0,2
+1
+5.000.000
+0,30
+300.000
+Nguyễn Phương Thùy
+0,2
+1
+5.000.000
+0,30
+300.000
+1.4
+Công việc 4: Cài đặt prototype COA, RIME, COA–RIME bằng Python
+1,35
+1.500.000
+1.4.1 
+Thù lao thành viên chính
+0,4
+1
+5.000.000
+0,15
+300.000
+ 
+Đặng Long Ngũ
+0,4
+1
+5.000.000
+0,15
+300.000
+1.4.2
+Thù lao nhóm 02 thành viên
+0,2
+2
+5.000.000
+1,20
+1.200.000
+Nguyễn Trần Như Nguyệt
+0,2
+1
+5.000.000
+0,60
+600.000
+Nguyễn Phương Thùy
+0,2
+1
+5.000.000
+0,60
+600.000
+2
+Nội dung 2: Chuẩn bị dữ liệu thời tiết - hải dương và xây dựng chương trình đánh giá lộ trình
+4,50
+5.400.000
+2.1
+Công việc 1L Thu nhập và chuẩn hóa dữ liệu sóng, gió, dòngchảy, bản đồ biển – đất liền
+1,50
+1.800.000
+2.1.1
+Thù lao thành viên chính
+0,4
+1
+5.000.000
+0,30
+600.000
+ 
+Đặng Long Ngũ
+0,4
+1
+5.000.000
+0,30
+600.000
+2.1.2
+Thù lao nhóm 02 thành viên
+0,2
+2
+5.000.000
+1,20
+1.200.000
+Nguyễn Trần Như Nguyệt
+0,2
+1
+5.000.000
+0,60
+600.000
+Nguyễn Phương Thùy
+0,2
+1
+5.000.000
+0,60
+600.000
+2.2
+Công việc 2: Xây dựng chương trình đánh giá lộ trình
+1,50
+1.800.000
+2.2.1
+Thù lao thành viên chính
+0,4
+1
+5.000.000
+0,30
+600.000
+ 
+Đặng Long Ngũ
+0,4
+1
+5.000.000
+0,30
+600.000
+2.2.2
+Thù lao nhóm 02 thành viên
+0,2
+2
+5.000.000
+1,20
+1.200.000
+Nguyễn Trần Như Nguyệt
+0,2
+1
+5.000.000
+0,60
+600.000
+Nguyễn Phương Thùy
+0,2
+1
+5.000.000
+0,60
+600.000
+2.3
+Công việc 3: Cài đặt tuyến chuẩn và ghép chương trình đánh giá vào COA, RIME, COA-RIME
+1,50
+1.800.000
+2.3.1
+Thù lao thành viên chính
+0,4
+1
+5.000.000
+0,30
+600.000
+ 
+Đặng Long Ngũ
+0,4
+1
+5.000.000
+0,30
+600.000
+2.3.2
+Thù lao nhóm 02 thành viên
+0,2
+2
+5.000.000
+1,20
+1.200.000
+Nguyễn Trần Như Nguyệt
+0,2
+1
+5.000.000
+0,60
+600.000
+Nguyễn Phương Thùy
+0,2
+1
+5.000.000
+0,60
+600.000
+3
+Nội dung 3: Thực nghiệm và đánh giá hiệu năng
+4,00
+5.200.000
+3.1
+Công việc 1L Thu nhập và chuẩn hóa dữ liệu sóng, gió, dòngchảy, bản đồ biển – đất liền
+0,90
+1.200.000
+3.1.1
+Thù lao thành viên chính
+0,4
+1
+5.000.000
+0,30
+600.000
+ 
+Đặng Long Ngũ
+0,4
+1
+5.000.000
+0,30
+600.000
+3.1.2
+Thù lao nhóm 02 thành viên
+0,2
+2
+5.000.000
+0,60
+600.000
+Nguyễn Trần Như Nguyệt
+0,2
+1
+5.000.000
+0,30
+300.000
+Nguyễn Phương Thùy
+0,2
+1
+5.000.000
+0,30
+300.000
+3.2
+Công việc 2: Chạy tuyến chuẩn, COA, RIME, COA–RIME
+1,10
+1.400.000
+3.2.1
+Thù lao thành viên chính
+0,4
+1
+5.000.000
+0,30
+600.000
+ 
+Đặng Long Ngũ
+0,4
+1
+5.000.000
+0,30
+600.000
+3.2.2
+Thù lao nhóm 02 thành viên
+0,2
+2
+5.000.000
+0,80
+800.000
+Nguyễn Trần Như Nguyệt
+0,2
+1
+5.000.000
+0,40
+400.000
+Nguyễn Phương Thùy
+0,2
+1
+5.000.000
+0,40
+400.000
+3.3
+Công việc 3: Thu thập các chỉ tiêu đánh giá
+0,90
+1.200.000
+3.3.1
+Thù lao thành viên chính
+0,4
+1
+5.000.000
+0,30
+600.000
+ 
+Đặng Long Ngũ
+0,4
+1
+5.000.000
+0,30
+600.000
+3.3.2
+Thù lao nhóm 02 thành viên
+0,2
+2
+5.000.000
+0,60
+600.000
+Nguyễn Trần Như Nguyệt
+0,2
+1
+5.000.000
+0,30
+300.000
+Nguyễn Phương Thùy
+0,2
+1
+5.000.000
+0,30
+300.000
+3.4
+Công việc 4: Phân tích kết quả, so sánh tuyến ngắn nhất với tuyến xanh nhất
+1,10
+1.400.000
+3.4.1
+Thù lao thành viên chính
+0,4
+1
+5.000.000
+0,30
+600.000
+ 
+Đặng Long Ngũ
+0,4
+1
+5.000.000
+0,30
+600.000
+3.4.2
+Thù lao nhóm 02 thành viên
+0,2
+2
+5.000.000
+0,80
+800.000
+Nguyễn Trần Như Nguyệt
+0,2
+1
+5.000.000
+0,40
+400.000
+Nguyễn Phương Thùy
+0,2
+1
+5.000.000
+0,40
+400.000
+4
+Nội dung 4: Xây dựng ứng dụng minh họa và hoàn thiện báo cáo
+4.45
+5.500.000
+4.1
+Công việc 1: Phân tích yêu cầu và thiết kế kiến trúc khối xử lý
+0,90 
+1.100.000
+4.1.1
+Thù lao thành viên chính
+0,4
+1
+5.000.000
+0,20
+400.000
+ 
+Đặng Long Ngũ
+0,4
+1
+5.000.000
+0,20
+400.000
+4.1.2
+Thù lao nhóm 02 thành viên
+0,2
+2
+5.000.000
+0,70
+700.000
+Nguyễn Trần Như Nguyệt
+0,2
+1
+5.000.000
+0,35
+350.000
+Nguyễn Phương Thùy
+0,2
+1
+5.000.000
+0,35
+350.000
+4.2
+Công việc 2: Tích hợp thuật toán COA–RIME và cấu hình hành trình
+0,90 
+1.100.000
+4.2.1
+Thù lao thành viên chính
+0,4
+1
+5.000.000
+0,20
+400.000
+ 
+Đặng Long Ngũ
+0,4
+1
+5.000.000
+0,20
+400.000
+4.2.2
+Thù lao nhóm 02 thành viên
+0,2
+2
+5.000.000
+0,70
+700.000
+Nguyễn Trần Như Nguyệt
+0,2
+1
+5.000.000
+0,35
+350.000
+Nguyễn Phương Thùy
+0,2
+1
+5.000.000
+0,35
+350.000
+4.3
+Công việc 3: Thiết kế bố cục giao diện và trải nghiệm người dùng (UI/UX)
+0,90
+1.100.000
+4.3.1
+Thù lao thành viên chính
+0,4
+1
+5.000.000
+0,20
+400.000
+ 
+Đặng Long Ngũ
+0,4
+1
+5.000.000
+0,20
+400.000
+4.3.2
+Thù lao nhóm 02 thành viên
+0,2
+2
+5.000.000
+0,70
+700.000
+Nguyễn Trần Như Nguyệt
+0,2
+1
+5.000.000
+0,35
+350.000
+Nguyễn Phương Thùy
+0,2
+1
+5.000.000
+0,35
+350.000
+4.4
+Công việc 4: Trực quan hóa lộ trình, hiển thị lớp thời tiết và xuất kết quả
+0,85
+1.100.000
+4.4.1
+Thù lao thành viên chính
+0,4
+1
+5.000.000
+0,25
+500.000
+ 
+Đặng Long Ngũ
+0,4
+1
+5.000.000
+0,25
+500.000
+4.4.2
+Thù lao nhóm 02 thành viên
+0,2
+2
+5.000.000
+0,60
+600.000
+Nguyễn Trần Như Nguyệt
+0,2
+1
+5.000.000
+0,20
+200.000
+Nguyễn Phương Thùy
+0,2
+1
+5.000.000
+0,40
+400.000
+4.5
+Công việc 5: Viết báo cáo tổng kết, hoàn thiện poster và kỷ yếu hội nghị
+0,90
+1.000.000
+4.4.1
+Thù lao thành viên chính
+0,4
+1
+5.000.000
+0,20
+400.000
+ 
+Đặng Long Ngũ
+0,4
+1
+5.000.000
+0,20
+400.000
+4.4.2
+Thù lao nhóm 02 thành viên
+0,2
+2
+5.000.000
+0,70
+600.000
+Nguyễn Trần Như Nguyệt
+0,2
+1
+5.000.000
+0,20
+200.000
+Nguyễn Phương Thùy
+0,2
+1
+5.000.000
+0,50
+500.000
+4
+Thù lao của chủ nhiệm nhiệm vụ:
+0,5
+1
+          5.000.000 
+0,60 
+                     3.000.000 
+(TLCN = 1,0 x DMCN x 20% x T)
+(=20% x 3)
+5
+Thù lao của thư ký khoa học:
+0,15
+1
+          5.000.000 
+0,20
+                        300.000 
+(TLTK = 0,3 x DMCN x 20% x T)
+(=20% x 2)
+III
+Xây dựng báo cáo tổng kết
+Nội dung công việc này do chủ nhiệm và thư ký khoa học của nhiệm vụ thực hiện, đã được tính trong thù lao của chủ nhiệm và thư ký khoa học, không tính thù lao riêng.
+ 
+TỔNG CỘNG
+ 
+ 
+ 
+ 
+24.000.000
+Khoản 4. Chi khác  
+     Đơn vị: đồng
+TT
+Nội dung
+Đơn vị tính
+Số lượng
+Đơn giá
+Thành tiền
+Nguồn vốn
+Nguồn thu của Trường
+1
+2
+3
+4
+5
+6
+7
+4
+In, photocopy, đóng quyển báo cáo, poster và hồ sơ nghiệm thu 
+Gói
+1
+1.000.000
+1.000.000
+1.000.000
+Tổng cộng:
+1.000.000
+1.000.000
+  

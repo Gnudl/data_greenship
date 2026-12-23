@@ -1,0 +1,63 @@
+word/document.xml
+BỘ CÔNG THƯƠNG
+TRƯỜNG ĐH CÔNG THƯƠNG THÀNH PHỐ HỒ CHÍ MINH
+CỘNG HOÀ XÃ HỘI CHỦ NGHĨA VIỆT NAM
+Độc lập - Tự do - Hạnh phúc
+PHIẾU ĐỀ XUẤT ĐỀ TÀI KHOA HỌC VÀ CÔNG NGHỆ CẤP TRƯỜNG DÀNH CHO SINH VIÊN, HỌC VIÊN, NGHIÊN CỨU SINH 
+NĂM HỌC 2026-2027 (ĐỢT 2)
+I. Thông tin chung:
+1. Tên cá nhân đề xuất: Đặng Long Ngũ                                       Lớp: 16DHTH06
+2. Đơn vị chủ trì: Khoa Công nghệ thông tin – Trường Đại học Công Thương TP. Hồ Chí Minh
+II. Thông tin nhiệm vụ đề xuất 
+1. Tên nhiệm vụ khoa học và công nghệ: 
+Nghiên cứu thuật toán lai Crayfish–RIME cho bài toán tối ưu lộ trình hàng hải thích ứng thời tiết nhằm giảm tiêu hao nhiên liệu và phát thải CO₂.
+2. Lý do đề xuất:
+Vận tải biển cần đồng thời quan tâm hiệu quả hành trình, mức tiêu thụ nhiên liệu và phát thải CO₂. Trong bài toán định tuyến hàng hải thích ứng thời tiết, điều kiện sóng, gió và dòng chảy biến đổi theo không gian, thời gian có thể ảnh hưởng đến thời gian hành trình và lượng nhiên liệu ước tính; vì vậy tuyến ngắn nhất không nhất thiết là tuyến sử dụng nhiên liệu thấp nhất.
+Các phương pháp định tuyến truyền thống như Isochrone, Dijkstra, A* và những phương pháp tối ưu đã được nghiên cứu, nhưng chất lượng kết quả còn phụ thuộc vào mô hình đánh giá, cơ chế tìm kiếm và điều kiện thử nghiệm. COA và RIME có cơ chế cập nhật nghiệm khác nhau; trong phạm vi tài liệu nhóm khảo sát, chưa thấy công trình kết hợp trực tiếp hai thuật toán cho bài toán định tuyến tàu biển thích ứng thời tiết gắn với nhiên liệu và CO₂. Vì vậy, đề tài nghiên cứu cơ chế lai COA–RIME trong cùng quá trình tìm kiếm, xây dựng mô hình đánh giá chung và thực nghiệm đối sánh với tuyến chuẩn, COA và RIME. Mục tiêu là kiểm chứng khả năng cải thiện, không khẳng định trước kết quả tiết kiệm.
+3. Yêu cầu về sản phẩm:
+- Sản phẩm dạng 1 (Bài báo; Sách chuyên khảo; và các sản phẩm khác):
+Bài báo được đăng hoặc ở trạng thái chấp nhận đăng trên tạp chí/ hội thảo trong hoặc ngoài nước có chỉ số ISSN/ISBN do chủ nhiệm đề tài là tác giả chính (tác giả đứng đầu hoặc tác giả liên hệ). Trong bài báo có nêu nguồn cấp kinh phí từ đề tài khoa học và công nghệ đặt hàng cấp Trường Đại học Công Thương TP.HCM.
+Tham gia các cuộc thi sinh viên nghiên cứu khoa học cấp Trường, cấp Thành phố/Bộ.
+- Sản phẩm dạng 2 (Nguyên lý ứng dụng; Phương pháp; Tiêu chuẩn; Quy phạm; Phần mềm máy tính; Bản vẽ thiết kế; Quy trình công nghệ; Sơ đồ, bản đồ; Số liệu, Cơ sở dữ liệu; Báo cáo phân tích; Tài liệu dự báo (phương pháp, quy trình, mơ hình,...); Đề án, qui hoạch; Luận chứng kinh tế - kỹ thuật, Báo cáo nghiên cứu khả thi và các sản phẩm khác):
+Ứng dụng web demo mô phỏng định tuyến hàng hải thích ứng thời tiết bằng COA–RIME: xây dựng bằng Streamlit kết hợp bản đồ tương tác; cho phép chọn điểm/cảng đi, điểm/cảng đến, thời điểm khởi hành, tàu mẫu và thuật toán; hiển thị tuyến chuẩn, COA, RIME, COA–RIME cùng lớp sóng, gió, dòng chảy và các chỉ số quãng đường, thời gian hành trình, nhiên liệu, CO₂ ước tính, mức tiết kiệm so với tuyến chuẩn. Có kiểm thử, tài liệu cài đặt và hướng dẫn sử dụng; sản phẩm phục vụ mô phỏng, không sử dụng để dẫn đường thực tế.
+Báo cáo tổng kết nguyên lý, mô hình toán và đánh giá thực nghiệm COA–RIME (kèm dữ liệu đối chứng và mã nguồn): trình bày cơ chế COA, RIME, hướng lai ghép trong cùng quá trình tìm kiếm; biểu diễn lộ trình bằng chuỗi waypoint; hàm chi phí tổng hợp gồm quãng đường, thời gian, nhiên liệu, CO₂ ước tính và điểm phạt cho tuyến không hợp lệ. Báo cáo thử nghiệm tuyến chuẩn, COA, RIME, COA–RIME trên cùng dữ liệu và cấu hình; so sánh nhiều lần chạy độc lập bằng bảng số liệu, đồ thị hội tụ, trung bình ± độ lệch chuẩn, thời gian chạy và mức tiết kiệm dự kiến được xác định từ kết quả thực nghiệm. Kèm phân tích hạn chế của mô hình và phụ lục số liệu.
+- Sản phẩm dạng 3 (Mẫu (model, maket); Sản phẩm (là hàng hoá, có thể được tiêu thụ trên thị trường); Vật liệu; Thiết bị, máy móc; Dây chuyền công nghệ; Giống cây trồng; Giống vật nuôi và các loại khác):
+Không có.
+4. Kiến nghị các nội dung chính cần thực hiện để đạt kết quả:
+Giai đoạn 1: Nghiên cứu và xây dựng thuật toán lai COA–RIME (01/12/2026–28/02/2027; 4.600.000 đồng).
+– Nhiệm vụ 1.1: Nghiên cứu cơ chế tìm kiếm COA (tránh nóng, tranh hang, kiếm ăn) và RIME (soft-rime, hard-rime), ưu điểm, hạn chế và lựa chọn hướng lai.
+– Nhiệm vụ 1.2: Thiết kế biểu diễn lộ trình dạng chuỗi waypoint và phương án tương tác COA–RIME như chia quần thể, chia sẻ nghiệm tốt hoặc luân phiên cập nhật.
+– Nhiệm vụ 1.3: Xây dựng mô hình các bước khởi tạo, cập nhật nghiệm, chia sẻ nghiệm và điều kiện dừng; cài đặt prototype COA, RIME và COA–RIME bằng Python.
+Giai đoạn 2: Chuẩn bị dữ liệu thời tiết – hải dương và chương trình đánh giá lộ trình (01/03/2027–31/05/2027; 5.400.000 đồng).
+– Nhiệm vụ 2.1: Thu thập, chuẩn hóa dữ liệu sóng, gió, dòng chảy cho 2 tuyến thử nghiệm và bản đồ biển – đất liền.
+– Nhiệm vụ 2.2: Xây dựng chương trình kiểm tra tuyến qua đất liền, tính quãng đường, thời gian, nhiên liệu, CO₂ ước tính và chi phí tổng hợp có điểm phạt.
+– Nhiệm vụ 2.3: Cài đặt tuyến chuẩn và tích hợp chương trình đánh giá vào COA, RIME, COA–RIME để chạy trên dữ liệu thử nghiệm.
+Giai đoạn 3: Thực nghiệm và đánh giá hiệu năng (01/06/2027–31/08/2027; 5.200.000 đồng).
+– Nhiệm vụ 3.1: Xây dựng 6 kịch bản (2 tuyến × 3 mức thời tiết thuận lợi, trung bình, bất lợi), có xét sóng lớn, gió ngược và dòng chảy bất lợi; dùng cấu hình thực nghiệm chung.
+– Nhiệm vụ 3.2: Chạy tuyến chuẩn, COA, RIME và COA–RIME qua nhiều lần độc lập với seed khác nhau; thu thập đồ thị hội tụ và số liệu.
+– Nhiệm vụ 3.3: Tổng hợp trung bình ± độ lệch chuẩn, kết quả tốt nhất/kém nhất, quãng đường, thời gian, nhiên liệu, CO₂ ước tính và thời gian chạy; phân tích mức tiết kiệm, tuyến ngắn nhất so với tuyến tiết kiệm nhiên liệu và hạn chế mô hình.
+Giai đoạn 4: Xây dựng ứng dụng web minh họa và hoàn thiện báo cáo (01/09/2027–30/11/2027; 5.500.000 đồng).
+– Nhiệm vụ 4.1: Thiết kế kiến trúc Streamlit kết hợp bản đồ tương tác; tích hợp thư viện thuật toán và chức năng nhập điểm đi, điểm đến, thời điểm khởi hành, tàu mẫu, thuật toán.
+– Nhiệm vụ 4.2: Thiết kế giao diện bảng điều khiển, bản đồ, bảng chỉ số; hiển thị bốn tuyến, lớp thời tiết và các chỉ số, chức năng xuất kết quả theo thuyết minh.
+– Nhiệm vụ 4.3: Kiểm thử web demo, viết tài liệu cài đặt/sử dụng; hoàn thiện báo cáo, phụ lục số liệu, poster, bản thảo bài báo và hồ sơ nghiệm thu.
+5. Dự kiến thời gian thực hiện: 12 tháng (từ 01/12/2026 đến 30/11/2027).
+– Giai đoạn 1: 01/12/2026–28/02/2027 – 4,6 triệu đồng.
+– Giai đoạn 2: 01/03/2027–31/05/2027 – 5,4 triệu đồng.
+– Giai đoạn 3: 01/06/2027–31/08/2027 – 5,2 triệu đồng.
+– Giai đoạn 4: 01/09/2027–30/11/2027 – 5,5 triệu đồng.
+– Thù lao chủ nhiệm và thư ký khoa học (01/12/2026–30/11/2027): 3,3 triệu đồng.
+– Chi in ấn, photocopy, đóng quyển báo cáo và hồ sơ nghiệm thu (01/09/2027–30/11/2027): 1,0 triệu đồng.
+6. Dự kiến kinh phí thực hiện: 25 triệu đồng
+Trong đó: - Nguồn thu của trường: 25 triệu đồng
+  - Nguồn khác: 0 triệu đồng
+7. Khả năng và địa chỉ áp dụng:
+Khả năng áp dụng:
+Kết quả dùng cho học tập, nghiên cứu và minh họa về thuật toán tối ưu metaheuristic và định tuyến tàu biển thích ứng thời tiết; hỗ trợ so sánh các tuyến theo quãng đường, thời gian, mức nhiên liệu và CO₂ ước tính trong môi trường mô phỏng. Đây là nền tảng tham khảo cho nghiên cứu tiếp theo; không phải công cụ dẫn đường hay bằng chứng về phát thải thực tế của tàu.
+Địa chỉ áp dụng dự kiến:
+Các trường, nhóm nghiên cứu về tối ưu hóa và hàng hải; Khoa Công nghệ thông tin, Trường Đại học Công Thương TP. Hồ Chí Minh. Khả năng phát triển thành công cụ tham khảo cho doanh nghiệp vận tải biển chỉ là định hướng tương lai, khi có dữ liệu thực và kiểm chứng bổ sung.
+ 
+Trưởng đơn vị chủ trì
+TP. HCM, ngày ....tháng ...năm....   
+                                    Cá nhân đề xuất 
+word/footer1.xml
+word/header1.xml

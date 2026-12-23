@@ -1,0 +1,15 @@
+[
+  "tests/test_benchmarks.py::test_benchmark_suite_structure",
+  "tests/test_benchmarks.py::test_rastrigin_properties",
+  "tests/test_benchmarks.py::test_rosenbrock_properties",
+  "tests/test_benchmarks.py::test_sphere_properties",
+  "tests/test_coa.py::test_coa_budget_exactness",
+  "tests/test_coa.py::test_coa_determinism",
+  "tests/test_coa.py::test_coa_operators_bounds",
+  "tests/test_rime.py::test_rime_budget_exactness",
+  "tests/test_rime.py::test_rime_determinism",
+  "tests/test_rime.py::test_rime_operators",
+  "tests/test_step2_regression.py::test_eta_coverage_buffer",
+  "tests/test_step2_regression.py::test_power_negative_validation",
+  "tests/test_step2_regression.py::test_power_positive_validation"
+]

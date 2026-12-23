@@ -1,0 +1,391 @@
+word/document.xml
+NGHIÊN CỨU KHOA HỌC SINH VIÊN
+MẪU BÁO CÁO ĐỂ ĐIỀN
+STEP 2  |  Báo cáo dữ liệu và hàm đánh giá lộ trình
+Biểu mẫu nhóm sinh viên tự điền kết quả thật; nộp kèm mã nguồn, dữ liệu mẫu, hình minh chứng và test.
+Đề tài
+Tối ưu lộ trình hàng hải xanh thích ứng thời tiết sử dụng thuật toán lai Crayfish–RIME
+Nhóm
+Hải Thần  |  03 sinh viên
+Văn bản
+BM-02  
+CÁCH ĐIỀN BIỂU MẪUChỉ điền nội dung nhóm đã tự làm và kiểm chứng. Mục chưa xong ghi “CHƯA HOÀN THÀNH” + nguyên nhân, không để trống gây hiểu nhầm. Mọi ảnh/bảng số liệu phải có tên file bằng chứng. Không đưa kết quả COA/RIME/hybrid vào STEP 2.
+A. Thông tin chung và tình trạng STEP 1
+Trường
+Nhóm điền
+Tên nhóm / phiên bản
+Hải Thần  |  STEP 2 – v[  ]
+Thành viên
+[Họ tên, MSSV, phân công STEP 2 thực tế]
+Ngày bắt đầu / ngày nộp
+[Ngày/tháng/năm]
+Đường dẫn repository / file ZIP
+[Đường dẫn hoặc vị trí lưu file]
+Người chịu trách nhiệm rà soát
+[Tên + cách kiểm tra chéo]
+A1. Hoàn thiện các nhận xét còn tồn tại ở STEP 1
+Vấn đề
+Cách nhóm đã sửa
+Bằng chứng
+Chưa tải thử được dữ liệu
+[Nhóm điền]
+[File, hình, dòng log]
+Nhầm Rhumb Line = shortest
+[Định nghĩa baseline đã sửa]
+[Mục/trang báo cáo sửa]
+Kế hoạch code hybrid quá sớm
+[Mốc triển khai được điều chỉnh]
+[README / timeline]
+B. Chốt phạm vi kịch bản thử nghiệm
+Tham số
+Giá trị cuối cùng
+Nguồn / ghi chú
+Điểm đi / điểm đến
+Hải Phòng → Cái Mép–Thị Vải (dự kiến)
+[Tọa độ và nguồn]
+Ngày, giờ xuất phát UTC
+[YYYY-MM-DDTHH:MM:SSZ]
+[Quy đổi từ giờ địa phương nếu có]
+Dữ liệu có đến UTC
+[Start → End UTC]
+[Phủ toàn hành trình + đệm?]
+Bounding box (lon/lat)
+[minLon, maxLon, minLat, maxLat]
+[Ảnh cắt dữ liệu]
+Tàu / nhiên liệu
+Handysize 40.000 DWT (dự kiến)
+[Mô hình/tài liệu/giả định]
+Số waypoint giữa
+[2–4 hoặc lựa chọn khác]
+[Lý do]
+Độ dài bước lấy mẫu
+[nm hoặc phút]
+[Lý do]
+Giải thích vì sao mini-case nhóm chọn đủ đơn giản để kiểm thử, và những biến nào được xem là bắt buộc/tùy chọn:
+[Nhóm điền, 5–8 dòng; không sao chép lại tóm tắt STEP 1.]
+C. Nguồn dữ liệu và kiểm chứng truy cập
+Nhóm dữ liệu
+Dataset/URL + biến + đơn vị
+Kích thước/phạm vi
+File chứng minh
+Sóng (Hs)
+[Tên dataset, ID, nguồn, m]
+[Time / bbox / size]
+[Screenshot/NetCDF]
+Gió (u10/v10)
+[Tên dataset, ID, m/s]
+[Time / bbox / size]
+[Screenshot/NetCDF]
+Dòng chảy (nếu có)
+[Tên dataset; nếu chưa có ghi rõ]
+[Time / bbox / size]
+[Screenshot/NetCDF]
+Đất/biển
+[Natural Earth, bản 1:10m/1:50m, phiên bản]
+[Bbox / số polygons]
+[PNG / geojson]
+Thông số tàu/CF
+[Tài liệu tham khảo + tham số]
+[Trang/bảng]
+[Ảnh/URL]
+C1. Kết quả đọc dữ liệu thật
+Câu hỏi kiểm chứng
+Nhóm điền
+Đọc được tệp nào?
+[Tên file + câu lệnh mở]
+Dimensions và variables
+[Ví dụ time × lat × lon; số ô; tên biến thật]
+Khoảng UTC và tỷ lệ missing
+[Từ ... đến ...; missing = ...%]
+Min/max của 3 biến
+[Hs, wind, current nếu có, đơn vị]
+Các lỗi nguồn / cách xử lý
+[Nêu cụ thể, không ghi “không có” nếu chưa test]
+Ảnh bằng chứng C1: [Đặt ảnh chụp dữ liệu, metadata hoặc đường dẫn file tại đây.]
+D. Route Representation và hình học
+D1. Định dạng tuyến mà nhóm chốt (tọa độ, thứ tự, điểm cố định/điểm thay đổi):
+[Nhóm viết 6–10 dòng, chèn JSON/GeoJSON mẫu, giải thích tại sao dùng geodesic.]
+Route ID
+Mô tả / waypoint
+distance (nm)
+Ảnh route
+R01 – hợp lệ
+[Chuỗi waypoint]
+[Giá trị]
+[Tên file]
+R02 – cắt đất / cấm
+[Chuỗi waypoint]
+[Giá trị]
+[Tên file]
+R03 – khác thời tiết
+[Chuỗi waypoint]
+[Giá trị]
+[Tên file]
+D2. Cách phát hiện đoạn cắt đất ngay cả khi mọi waypoint nằm trên biển:
+[Nhóm trình bày cách dùng polygon, độ dày/raster sampling, các sai số còn lại.]
+E. Constraint Handling và xử lý dữ liệu thiếu
+Constraint
+Hard/Soft?
+Cách đo vi phạm
+Cách evaluator phản hồi
+Đi qua đất
+[...]
+[...]
+[...]
+Vùng cấm
+[...]
+[...]
+[...]
+Sóng vượt ngưỡng
+[...]
+[...]
+[...]
+Sai tọa độ / thiếu dữ liệu
+[...]
+[...]
+[...]
+Các vi phạm khác
+[...]
+[...]
+[...]
+E1. Có dùng penalty không? Nếu có: giải thích chuẩn hóa, trọng số, lúc nào chỉ trả infeasible (không được trả score).
+[Nhóm điền.]
+F. Thiết kế evaluate_route()
+Thành phần
+Thiết kế/tham số cuối cùng
+Nguồn hoặc lý do
+Input / output
+[Dán signature hàm và các key output]
+[file + line]
+Khoảng cách (nm)
+[Phương pháp geodesic / kiểm thử]
+[Thư viện / công thức]
+Thời gian (h)
+[STW, SOG, xử lý currents nếu có]
+[Các giả định]
+Nhiên liệu (tấn)
+[Công suất, SFOC, cách tích lũy]
+[Nguồn/giả định]
+CO₂ (tấn)
+[Loại nhiên liệu, CF, cách quy đổi]
+[Tài liệu nguồn]
+Fitness / feasibility
+[Cách tính và kiểm tra ràng buộc]
+[Lý do lựa chọn]
+F1. Mô tả một lượt chạy theo từng đoạn
+[Tự chọn một route hợp lệ; trình bày từ segment 1 đến segment cuối: tọa độ – thời điểm – thời tiết – tốc độ – thời gian – FOC – CO₂. Chèn ít nhất một bảng số liệu, ghi đơn vị.]
+Segment
+d (nm)
+t bắt đầu UTC
+Hs / gió / dòng
+Δt (h)
+Fuel (kg)
+1
+[...]
+[...]
+[...]
+[...]
+[...]
+2
+[...]
+[...]
+[...]
+[...]
+[...]
+…
+[...]
+[...]
+[...]
+[...]
+[...]
+F2. Minh họa JSON đầu ra thật
+{
+  "feasible": [true/false],
+  "violations": {"...": "..."},
+  "distance_nm": [giá trị], "duration_h": [giá trị],
+  "fuel_t": [giá trị], "co2_t": [giá trị],
+  "fitness": [giá trị hoặc null]
+}
+[Thay toàn bộ các ô trong ví dụ bằng output đã chạy thực tế; ghi tên file JSON gốc.]
+G. Baseline và chỉ số đánh giá
+Câu hỏi
+Nhóm điền
+Nhóm sử dụng baseline nào?
+[Manual feasible / shortest feasible / Rhumb riêng ...]
+Vì sao baseline hợp lệ?
+[Cách kiểm đất/vùng cấm; điều kiện xuất phát]
+Có dùng chung evaluator?
+[Tên hàm; bằng chứng]
+Có cộng đồng thời Fuel và CO₂ không?
+[Giải thích khi CF không đổi]
+Trọng số / ràng buộc thời gian
+[Thông số và ý nghĩa]
+H. Test và minh chứng tính đúng
+Bắt buộc ghi kết quả chạy thực tế. Với test fail, mô tả lỗi và kế hoạch sửa.
+ID
+Test
+Kỳ vọng do nhóm định nghĩa
+Kết quả thực tế
+Pass/Fail
+T01
+d(A,A)=0
+[...]
+[...]
+☐ / ☐
+T02
+d(A,B)=d(B,A)
+[...]
+[...]
+☐ / ☐
+T03
+Waypoint ngoài biển nhưng cắt đất
+[...]
+[...]
+☐ / ☐
+T04
+Tuyến hợp lệ
+[...]
+[...]
+☐ / ☐
+T05
+Thiếu weather/time
+[...]
+[...]
+☐ / ☐
+T06
+Fuel tăng → CO₂ tăng
+[...]
+[...]
+☐ / ☐
+T07
+Kết quả lặp lại
+[...]
+[...]
+☐ / ☐
+T08
+Dòng chảy ngược/thuận (nếu có)
+[...]
+[...]
+☐ / ☐
+T09
+Tham số tàu bất hợp lệ
+[...]
+[...]
+☐ / ☐
+T10
+Tuyến dài hơn có distance tăng
+[...]
+[...]
+☐ / ☐
+H1. Một bài tính tay và đối chiếu
+[Chọn 1 ví dụ đơn giản; ghi input có đơn vị, cách tính, kết quả tính tay, kết quả code và sai lệch. Không dùng số giả định của thầy làm “kết quả thực nghiệm”.]
+H2. Các lỗi đã gặp và sửa
+Lỗi
+Nguyên nhân
+Bằng chứng sửa / test regression
+[Mã lỗi + mô tả]
+[Nhóm điền]
+[Tên commit/log]
+[Mã lỗi + mô tả]
+[Nhóm điền]
+[Tên commit/log]
+I. Kết quả trực quan và khả năng tái lập
+Minh chứng cần nộp
+Vị trí / tên file
+Đã có?
+Bản đồ land và vùng dữ liệu
+[outputs/map_domain.png]
+☐
+Bản đồ 03 route thủ công
+[outputs/routes.png]
+☐
+Bảng so sánh chỉ số 03 route
+[outputs/routes.csv]
+☐
+JSON evaluator + segment logs
+[outputs/eval_R01.json]
+☐
+Test runner và pytest output
+[outputs/tests.png]
+☐
+README + requirements + cách chạy
+[README.md]
+☐
+I1. Giới hạn của mô hình (đặc biệt dữ liệu thời tiết, fuel model, bản đồ/luồng tàu, không phải navigation thực):
+[Nhóm tự viết, tối thiểu 5 giới hạn thực tế.]
+J. Phân công, đánh giá tiến độ và yêu cầu hỗ trợ
+Thành viên
+Việc thực hiện
+File/code phụ trách
+Đã được thành viên khác kiểm tra?
+Đặng Long Ngũ
+[...]
+[...]
+[...]
+Nguyễn Trần Như Nguyệt
+[...]
+[...]
+[...]
+Nguyễn Phương Thùy
+[...]
+[...]
+[...]
+J1. Ba vấn đề chưa giải quyết – phải hỏi cụ thể
+1. [Vấn đề, đã thử những gì, thông báo lỗi/số liệu, cần thầy quyết định điều gì.]
+2. [Vấn đề, đã thử những gì, thông báo lỗi/số liệu, cần thầy quyết định điều gì.]
+3. [Vấn đề, đã thử những gì, thông báo lỗi/số liệu, cần thầy quyết định điều gì.]
+J2. Nhật ký chạy và khả năng kiểm tra chéo
+Lệnh/hoạt động
+Kết quả đã quan sát
+Người xác minh
+Cài thư viện + chạy đọc dữ liệu
+[Lệnh terminal + output]
+[Tên]
+Đánh giá route R01, R02, R03
+[Lệnh + tên JSON kết quả]
+[Tên]
+Chạy bộ unit tests
+[Lệnh + số pass/fail]
+[Tên]
+Mở bản đồ và xác nhận giao cắt
+[Tên ảnh + nhận xét]
+[Tên]
+[Chèn 01 screenshot hoặc 01 nhật ký kiểm thử có timestamp ở đây.]
+K. Checklist nghiệm thu và đề nghị chuyển bước
+☐  01. Khóa cặp cảng, một departure UTC, phạm vi/lưới thời tiết, tàu mẫu và phạm vi ngoại lệ.
+☐  02. Tải và mở được ít nhất 01 file thời tiết thật và 01 bộ land polygons, có screenshot.
+☐  03. Có source_register với URL, dataset ID/version, ngày giờ, biến, đơn vị, coverage.
+☐  04. Có weather_at() và quy tắc xử lý missing/out-of-range minh bạch.
+☐  05. Biểu diễn được ít nhất 03 tuyến thủ công dạng waypoint.
+☐  06. Tính distance nm hợp lý bằng geodesic, kiểm segment chứ không chỉ waypoint.
+☐  07. Phân loại đúng hard/soft constraints, trả violations có ý nghĩa.
+☐  08. Có thông số tàu + SFOC/CF kèm nguồn/ghi giả định rõ ràng.
+☐  09. Có evaluate_route() ổn định, không ngẫu nhiên, phân rã được từng segment.
+☐  10. Tính được time, fuel và estimated CO₂ có kiểm tra đơn vị.
+☐  11. Baseline không gọi Rhumb Line là ngắn nhất; mọi route dùng chung evaluator.
+☐  12. Có ít nhất 10 tests, gồm thiếu dữ liệu và tuyến cắt đất; lưu kết quả.
+☐  13. Có một ví dụ tính tay và đối chiếu bằng code.
+☐  14. Có bản đồ 03 tuyến và bảng kết quả không khẳng định tiết kiệm khi chưa tối ưu.
+☐  15. Có README, cấu trúc dự án, hướng dẫn chạy và nêu giới hạn mô hình.
+☐  16. Ba thành viên đều giải thích được luồng dữ liệu và một lỗi minh họa.
+K1. Tự đánh giá của nhóm
+Nội dung
+Nhóm điền
+Số checklist đạt / 16
+[  ] / 16
+Có đầy đủ data thật + log truy cập?
+Có ☐  / Chưa ☐
+10 test đã chạy qua?
+[  ]/10; test lỗi: [...]
+Một tuyến cắt đất bị loại đúng?
+Có ☐  / Chưa ☐
+Có còn viết COA–RIME ở STEP 2?
+Không ☐  / Có ☐
+Đề nghị của nhóm
+Xin nghiệm thu ☐  / Cần bổ sung ☐
+word/footnotes.xml
+word/endnotes.xml
+word/header1.xml
+GREEN SHIP WEATHER ROUTING  /  MẪU BÁO CÁO NHÓM
+word/footer1.xml
+NHÓM HẢI THẦN  •  STEP 2      |      Trang 1

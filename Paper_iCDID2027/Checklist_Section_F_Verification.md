@@ -1,0 +1,28 @@
+# Checklist Kiểm Tra Trước Khi Gửi Thầy (Mục F)
+
+**Bài báo:** *Weather-Aware Maritime Route Refinement Using Hybrid Crayfish–RIME Optimization: A Case Study*  
+**Tác giả:** Dang Long Ngu¹, Nguyen Tran Nhu Nguyet¹, Nguyen Phuong Thuy¹, Nguyen Hai Yen¹*  
+**Đơn vị:** Ho Chi Minh City University of Industry and Trade (HUIT)  
+**Tệp bản thảo:** `Paper_COA_RIME_Maritime_Route_Refinement.docx` (kèm `.pdf`, `.md`, `data/master_truth_table.csv`, và 7 hình 300 DPI trong `figures/`).
+
+---
+
+## Đối chiếu từng mục trong Checklist Mục F của thầy
+
+| # | Yêu cầu trong Checklist Mục F | Trạng thái | Bằng chứng đối chiếu trong bản thảo & mã nguồn |
+| :-: | :--- | :---: | :--- |
+| 1 | **Tên bài, Abstract, Introduction và Conclusion đều định vị nghiên cứu là *route refinement*; không tuyên bố tìm tuyến tổng quát.** | **PASS ✅** | Tiêu đề khóa đúng *"Weather-Aware Maritime Route Refinement Using Hybrid Crayfish–RIME Optimization: A Case Study"*; Mục 1.2 phân biệt rõ *route generation* vs *route refinement*; Abstract & Mục 7 khẳng định phạm vi chỉ tinh chỉnh hành lang gần R01. |
+| 2 | **Mô tả cơ chế lai, mã giả, tham số và số FE khớp với chương trình đã chạy.** | **PASS ✅** | Đối chiếu trực tiếp `src/algorithms/hybrid.py`, `coa.py`, `rime.py`, `route_adapter.py`: chia đôi quần thể `N = 20` (`coa_ratio = 0.5`: `X[0..9]` COA chạy trước → cập nhật `z_best` → `X[10..19]` RIME chạy sau dùng `z_best` mới), dùng chung `CountedObjective(budget = 300)` tính đủ 20 FE khởi tạo + 280 FE lặp (kể cả nghiệm cắt đất/loại sớm). Thể hiện chính xác trong **Algorithm 1**, **Figure 3** và **Table 3**. |
+| 3 | **Nguồn tuyến tham chiếu, dữ liệu môi trường, thời điểm, mô hình tàu, đơn vị và cách kiểm tra ràng buộc được ghi đầy đủ.** | **PASS ✅** | **Table 2** ghi đầy đủ 4 lớp dữ liệu (Natural Earth `v5.1.1`, ERA5 `expver=0001` wind/waves, Copernicus `GLOBAL_MULTIYEAR_PHY_001_030` v202311, biến, đơn vị, độ phân giải, URL, ngày tải `2026-10-23`, chính sách giữ `NaN` và fallback sóng ≤ 30 NM). Mục 3.1 nêu rõ `R01` (11 đỉnh) và `TC01` (5 đỉnh trích từ R01). Mục 3.3–3.5 nêu đủ công thức `(1)–(7)`, tàu mẫu `40,000 DWT` (`STW = 12 kn`, `P = 5,000 kW`, `SFOC = 190 g/kWh`, `C_F = 3.114`), time-marching theo từng đoạn `≤ 5.0 NM` (Vincenty WGS84), kiểm tra cắt đất toàn đoạn + `early_reject_land=True`. |
+| 4 | **Bảng gần tuyến tham chiếu ghi đúng số lượt hợp lệ, định nghĩa `0.87` và giá trị phân tán của các đối chứng.** | **PASS ✅** | **Table 4** ghi rõ `5/5 (100%)` cho cả 3 thuật toán; xác nhận toán học từ 21 file log rằng **`0.87 t` là Sample SD (`ddof = 1`, `n = 5`, chính xác `0.8707 t`)**; bổ sung đầy đủ Sample SD cho **COA (`1.58 t`)** và **RIME (`2.55 t`)**, Min/Median/Max, CO₂ và số lượt `< R01` (`COA 3/5`, `RIME 1/5`, `COA–RIME 4/5`). |
+| 5 | **Bảng ngẫu nhiên ghi đúng `1/2`, `1/2`, `0/2`; không loại lượt thất bại khỏi mẫu số và không thay bằng `0 t`.** | **PASS ✅** | **Table 6** (và **Table A1**, **Figure 6**) ghi chính xác `COA 1/2 (50%)`, `RIME 1/2 (50%)`, `Hybrid COA–RIME 0/2 (0%)`; các lượt thất bại ghi **`N/A`** (tuyệt đối không gán `0 t` hay điểm phạt), không tính trung bình cho Scenario B. |
+| 6 | **Các tỷ lệ phần trăm dùng đúng mẫu số; mọi số liệu trong Abstract, bảng, hình và Conclusion nhất quán.** | **PASS ✅** | Tất cả con số xuất phát từ 1 nguồn duy nhất `data/master_truth_table.csv` (trích trực tiếp từ `step4/output/step_4_5/per_seed_logs/*.json` & `driver_decomposition.csv`). Chú thích rõ chênh lệch làm tròn: dùng số chưa làm tròn (`59.5545` vs `58.9752 t`) cho **`+0.97%`** (`−0.58 t`), còn dùng số làm tròn 2 chữ số (`59.55` vs `58.98 t`) cho **`+0.96%`** (`−0.57 t`). |
+| 7 | **Bản đồ có chú giải, tọa độ, nguồn dữ liệu; tuyến đại diện có quy tắc lựa chọn rõ ràng. Không tạo hình hoặc log giả.** | **PASS ✅** | **Figure 1** và **Figure 5** có đủ kinh độ/vĩ độ WGS84, thanh tỷ lệ `100 NM (185 km)`, trường dòng chảy thực `currents.nc` (`2024-10-10`), chú giải và nguồn. **Figure 5** chọn tuyến đại diện theo quy tắc công bố trước (*closest-to-mean valid run*: `COA S42`, `RIME S1`, `COA–RIME S2024`). **Figure 6(b)** và **Figure 7** vẽ 100% từ log `per_fe` thật (không dựng giả). |
+| 8 | **Các kết luận chỉ phản ánh thống kê mô tả; không khẳng định ý nghĩa thống kê, an toàn hàng hải hoặc tiết kiệm nhiên liệu thực tế.** | **PASS ✅** | Mục 5.5, 6.1, 6.6 và 7 đều nhấn mạnh thống kê mô tả trên cỡ mẫu nhỏ (`n = 5`, `n = 2`), không dùng kiểm định ý nghĩa thống kê, mô hình tàu giả định chưa hiệu chuẩn, thiếu độ sâu đáy biển/vùng đệm bờ, và tuyệt đối không dùng cho dẫn đường thực tế. |
+| 9 | **Tất cả tài liệu tham khảo có thật, đã được đọc và kiểm tra; thuật ngữ tiếng Anh được dùng nhất quán.** | **PASS ✅** | **16/16** tài liệu tham khảo (`[1]–[16]`) đều đã được kiểm chứng thực tế qua web kèm DOI/URL chính xác (`Jia et al. 2023`, `Su et al. 2023`, `Wang et al. 2019`, `Zaccone et al. 2018`, `Vettor & Guedes Soares 2016`, `Mannarini et al. 2016`, `Kuhlemann & Tierney 2020`, `Zis et al. 2020`, `Psaraftis & Kontovas 2013`, `Bialystocki & Konovessis 2016`, `Deb 2000`, `Hersbach et al. 2020`, `Lellouche et al. 2021`, `IMO 2020`, `Natural Earth v5.1.1`, `Vincenty 1975`), 100% trích dẫn khớp 1-1 giữa thân bài và danh mục. |
+
+---
+
+## Lưu ý nhỏ cần nhóm rà tay trước khi nộp thầy
+1. **Thông tin tác giả liên hệ (`*Corresponding author`):** Thay dòng *"Email and phone to be entered at portal submission"* bằng email chính thức của cô Nguyễn Hải Yến trước khi nộp cổng hội nghị.
+2. **Định dạng cổng iCDID 2027:** Bản thảo hiện dùng đúng khổ A4 1 cột, Times New Roman khớp `07_Abstract_Final.docx` để thầy dễ đọc và góp ý bằng Track Changes; sau khi thầy duyệt nội dung, nếu ban tổ chức iCDID 2027 phát template 2 cột riêng (IEEE/Springer) thì chỉ cần đổ nội dung đã chốt sang template đó.

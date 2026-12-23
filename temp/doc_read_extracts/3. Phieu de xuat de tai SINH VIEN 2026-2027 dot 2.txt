@@ -1,0 +1,41 @@
+word/header1.xml
+word/footer1.xml
+word/document.xml
+BỘ CÔNG THƯƠNG
+TRƯỜNG ĐH CÔNG THƯƠNG THÀNH PHỐ HỒ CHÍ MINH
+CỘNG HOÀ XÃ HỘI CHỦ NGHĨA VIỆT NAM
+Độc lập - Tự do - Hạnh phúc
+PHIẾU ĐỀ XUẤT ĐỀ TÀI KHOA HỌC VÀ CÔNG NGHỆ CẤP TRƯỜNG DÀNH CHO SINH VIÊN, HỌC VIÊN, NGHIÊN CỨU SINH 
+NĂM HỌC 2026-2027 (ĐỢT 2)
+I. Thông tin chung:
+1. Tên cá nhân đề xuất: Đặng Long Ngũ                                       Lớp: 16DHTH06
+2. Đơn vị chủ trì: Khoa Công nghệ Thông Tin
+II. Thông tin nhiệm vụ đề xuất 
+1. Tên nhiệm vụ khoa học và công nghệ: 
+Nghiên cứu thuật toán lai Crayfish–RIME cho bài toán tối ưu lộ trình hàng hải thích ứng thời tiết nhằm giảm tiêu hao nhiên liệu và phát thải CO₂.
+2. Lý do đề xuất:
+Vận tải biển là phương thức vận chuyển chủ lực nhưng đang đứng trước yêu cầu cấp thiết về giảm tiêu hao nhiên liệu và khí thải CO₂. Việc lựa chọn lộ trình hàng hải an toàn, hiệu quả chịu ảnh hưởng lớn từ các điều kiện thời tiết thực tế như sóng, gió và dòng chảy.
+Tuy nhiên, các phương pháp tìm đường truyền thống còn hạn chế khi xử lý bài toán đa mục tiêu trong môi trường thời tiết biến đổi phức tạp. Do đó, việc nghiên cứu xây dựng thuật toán lai Crayfish–RIME (COA–RIME) nhằm tìm kiếm tuyến đường tối ưu vừa đảm bảo an toàn, vừa tiết kiệm nhiên liệu và giảm phát thải là cần thiết, góp phần hỗ trợ ra quyết định hướng đến vận tải biển bền vững.
+3. Yêu cầu về sản phẩm:
+- Sản phẩm dạng 1 (Bài báo; Sách chuyên khảo; và các sản phẩm khác):
+Bài báo được đăng hoặc ở trạng thái chấp nhận đăng trên tạp chí/ hội thảo trong hoặc ngoài nước có chỉ số ISSN/ISBN do chủ nhiệm đề tài là tác giả chính (tác giả đứng đầu hoặc tác giả liên hệ). Trong bài báo có nêu nguồn cấp kinh phí từ đề tài khoa học và công nghệ đặt hàng cấp Trường Đại học Công Thương TP.HCM.
+Tham gia các cuộc thi sinh viên nghiên cứu khoa học cấp Trường, cấp Thành phố/Bộ.
+- Sản phẩm dạng 2 (Nguyên lý ứng dụng; Phương pháp; Tiêu chuẩn; Quy phạm; Phần mềm máy tính; Bản vẽ thiết kế; Quy trình công nghệ; Sơ đồ, bản đồ; Số liệu, Cơ sở dữ liệu; Báo cáo phân tích; Tài liệu dự báo (phương pháp, quy trình, mơ hình,...); Đề án, qui hoạch; Luận chứng kinh tế - kỹ thuật, Báo cáo nghiên cứu khả thi và các sản phẩm khác):
+Ứng dụng web demo hỗ trợ mô phỏng và định tuyến hàng hải thích ứng thời tiết bằng thuật toán lai COA–RIME.
+Báo cáo tổng kết nguyên lý, mô hình toán và đánh giá thực nghiệm thuật toán lai COA–RIME cho bài toán định tuyến tàu biển (kèm dữ liệu đối chứng và mã nguồn chương trình).
+- Sản phẩm dạng 3 (Mẫu (model, maket); Sản phẩm (là hàng hoá, có thể được tiêu thụ trên thị trường); Vật liệu; Thiết bị, máy móc; Dây chuyền công nghệ; Giống cây trồng; Giống vật nuôi và các loại khác):
+Không yêu cầu
+4. Kiến nghị các nội dung chính cần thực hiện để đạt kết quả:
+Nghiên cứu cơ chế tìm kiếm của thuật toán COA và RIME, thiết kế cơ chế lai và cài đặt prototype thuật toán lai COA–RIME bằng Python.
+Thu thập, chuẩn hóa dữ liệu thời tiết biển (sóng, gió, dòng chảy) và xây dựng chương trình đánh giá lộ trình theo quãng đường, thời gian, nhiên liệu và phát thải CO₂.
+Thực nghiệm chạy thuật toán trên các kịch bản thời tiết, so sánh hiệu quả của COA–RIME với tuyến chuẩn, COA và RIME.
+Xây dựng ứng dụng web demo hiển thị lộ trình trên bản đồ và hoàn thiện báo cáo tổng kết đề tài.
+5. Dự kiến thời gian thực hiện: 12 tháng (từ tháng 12/2026 đến tháng 11/2027)
+6. Dự kiến kinh phí thực hiện: 25 triệu đồng
+Trong đó: - Nguồn thu của trường: 25 triệu đồng
+  - Nguồn khác: 0 triệu đồng
+7. Khả năng và địa chỉ áp dụng: 
+ 
+Trưởng đơn vị chủ trì
+TP. HCM, ngày ....tháng ...năm....   
+                                    Cá nhân đề xuất 

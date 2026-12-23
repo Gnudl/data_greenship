@@ -1,0 +1,158 @@
+word/document.xml
+BỘ CÔNG THƯƠNG
+TRƯỜNG ĐẠI HỌC CÔNG THƯƠNG TP. HCM 
+KHOA CÔNG NGHỆ THÔNG TIN 
+---------------------------
+BÁO CÁO
+ĐỀ TÀI: Nghiên cứu thuật toán lai Crayfish–RIME cho bài toán tối ưu lộ trình hàng hải thích ứng thời tiết nhằm giảm tiêu hao nhiên liệu và phát thải CO₂ 
+                                                                                    
+                 GVHD: ĐINH NGUYỄN TRỌNG NGHĨA 
+                                     Sinh viên thực hiện:
+1. Đặng Long Ngũ (Trưởng nhóm)
+2. Nguyễn Trần Như Nguyệt
+3. Nguyễn Phương Thùy
+TP. HỒ CHÍ MINH, tháng 09 năm 2026
+BỘ CÔNG THƯƠNG
+TRƯỜNG ĐẠI HỌC CÔNG THƯƠNG TP. HCM 
+KHOA CÔNG NGHỆ THÔNG TIN 
+---------------------------
+BÁO CÁO
+ĐỀ TÀI: Nghiên cứu thuật toán lai Crayfish–RIME cho bài toán tối ưu lộ trình hàng hải thích ứng thời tiết nhằm giảm tiêu hao nhiên liệu và phát thải CO₂ 
+                                                                                    
+                 GVHD: ĐINH NGUYỄN TRỌNG NGHĨA 
+                                     Sinh viên thực hiện:
+1. Đặng Long Ngũ (Trưởng nhóm)
+2. Nguyễn Trần Như Nguyệt
+3. Nguyễn Phương Thùy
+TP. HỒ CHÍ MINH, tháng 09 năm 2026
+DANH SÁCH THÀNH VIÊN NHÓM
+STT
+MSSV
+Họ Và Tên
+Ghi chú
+1.
+2001250371
+Đặng Long Ngũ 
+Nhóm trưởng
+2.
+2001250383
+Nguyễn Trần Như Nguyệt
+3.
+2001250557
+Nguyễn Phương Thùy
+TÓM TẮT
+Mục tiêu chính: Tìm lộ trình và vận tốc tốt nhất cho tàu biển dựa trên thời tiết thực tế (sóng, gió, dòng chảy) để vừa tiết kiệm dầu, giảm phát thải khí CO2, vừa đi an toàn và đúng giờ.
+Ý tưởng: Lộ trình đường thẳng ngắn nhất trên bản đồ chưa chắc đã tiết kiệm nhất. Ở báo cáo này, nhóm đề xuất phương pháp cho tàu đi đường vòng nhẹ để né bão hoặc nương theo dòng chảy, giúp giảm lực cản và tiết kiệm nhiên liệu (theo khuyến nghị của Tổ chức Hàng hải Quốc tế IMO).
+Giải pháp được áp dụng: Lai 2 thuật toán:
+Crayfish Optimization Algorithm: Tìm kiếm diện rộng và tìm ra đường đi thuận lợi, và tránh rủi ro.
+Rime Optimization Algorithm: Tinh chỉnh lại đường đi cho chính xác từng tọa độ bẻ lái và tốc độ tàu để tiết kiệm dầu.
+Xác định điểm lộ trình: Dùng một công thức tính điểm tổng hợp cân bằng giữa 4 yếu tố: Tiêu hao nhiên liệu + Phát thải CO2+ Thời gian hành trình + Rủi ro thời tiết. 
+Lộ trình nào có điểm tổng nhỏ nhất sẽ được chọn.
+MỤC LỤC
+DANH SÁCH THÀNH VIÊN NHÓMi
+TÓM TẮTii
+1. KHÁI NIỆM CỦA BÀI TOÁN ĐỊNH TUYẾN HÀNG HẢI THÍCH ỨNG THỜI TIẾT1
+1.1. Sự khác biệt giữa hải trình hình học và hải trình thích ứng khí tượng1
+1.2. Cơ chế tiêu thụ nhiên liệu:1
+1.3. Mối liên hệ tuyến tính giữa Nhiên liệu và Phát thải CO22
+1.4 Bản chất của hàm mục tiêu đa tiêu chí (Composite Objective Function)2
+2. CÁC PHƯƠNG PHÁP TỐI ƯU VÀ ỨNG DỤNG VÀO BÀI TOÁN3
+2.1. Crayfish Optimization Algorithm (COA)3
+1. KHÁI NIỆM CỦA BÀI TOÁN ĐỊNH TUYẾN HÀNG HẢI THÍCH ỨNG THỜI TIẾT
+1.1. Sự khác biệt giữa hải trình hình học và hải trình thích ứng khí tượng
+Hình trình Hình học (Geometric/Orthodromic Routing) là đường thẳng hoặc đường tròn lớn nối liền cảng xuất phát và cảng đích nhằm tối thiểu hóa khoảng cách địa lý. Tư duy này gia định đại dương là một môi trường phẳng tĩnh, không có sóng gió.
+ Hải trình Thích ứng Khí tượng (Weather-Adaptive Routing) là phương pháp tự động tính toán lộ trình và tốc độ của tàu dựa trên dữ liệu thời tiết thực tế (sóng, gió, dòng chảy), giúp tàu né bão, giảm lực cản và tiết kiệm nhiên liệu thay vì chỉ đi theo đường thẳng ngắn nhất.
+1.2. Cơ chế tiêu thụ nhiên liệu:
+Khi vận chuyển trên biển, tàu phải chịu tổng lực cản tác động lên thân tàu:
+Rtotal=Rstill+Rwind+Rwave+Rcurrent
+Trong đó:
+Rstill : Lực cản trong nước tĩnh (phụ thuộc vào hình dáng thân tàu và mớn nước)
+Rwind, Rwave, Rcurrent : lần lượt là lực cản bổ sung do gió, sóng và dòng hải lưu ngược.
+Để mà duy trì vận tốc hành trình, động cơ chính phải phát ra công suất:
+P=Rtotal×Vshipη
+Trong đó:
+η : là hiệu suất tổng cộng của hệ thống chân vịt và đường trục
+Vship : là vận tốc của tàu
+Khối lượng nhiên liệu tiêu thụ trên từng chặng di chuyển (Fueli) được tính toán như sau:
+Fueli=Pi×∆ti×SFOC1000  (kg)
+Trong đó:
+Pi (kW) : Công suất động cơ yêu cầu trên chặng i (Pi ∈Rtotal)
+∆ti (giờ) : Thời gian tàu di chuyển hết chặng đường i (∆ti=Chiều dài chặng Vận tốc thực tế)
+SFOC (g/kWh) : Suất tiêu hao nhiên đặc trưng (Specific Fuel Oil Consumption). Đây là chỉ số kĩ thuật của động cơ, cho biết động cơ tốn bao nhiêu gram để sinh ra 1kWh công suất trong 1 giờ.
+1.3. Mối liên hệ tuyến tính giữa Nhiên liệu và Phát thải CO2
+Quá trình đốt cháy nhiên liệu hóa thạch HFO trong xilanh động cơ sinh ra phát thải CO2. Theo quy định kiểm kê phát thải của EU-MRV và IMO, hệ số phát thải của dầu HFO là: 
+EFHFO=3,114  kg CO2kg HFO
+Khối lượng phát thải CO2=Fuel ×3,114. Điều này khẳng định rằng: Bản chất của việc giảm phát thải CO2 là giảm lực cản tổng (Rtotal) để tiết kiệm lượng dầu đốt. Các nghiên cứu trước đây cho thấy định tuyến thích ứng thời tiết có thể giúp tiết kiệm khoảng 2–4% nhiên liệu, tùy thuộc vào điều kiện khai thác và đặc điểm tuyến hành hải. Theo IMO GreenVoyage2050, tiềm năng tiết kiệm nhiên liệu của weather routing có thể nằm trong khoảng 0,5–5%.
+1.4 Bản chất của hàm mục tiêu đa tiêu chí (Composite Objective Function)
+Trong bài toán, các mục tiêu về tiêu thụ nhiên liệu, phát thải CO2, thời gian hành trình và an toàn có thể có sự khác biệt hoặc xung đột với nhau. Qua các nghiên cứu về weather routing cũng đã sử dụng các tiêu chí này để đánh giá và tối ưu tuyến hàng hải. Trên cơ sở đó, nhóm đề xuất đề tài lựa chọn bốn tiêu chí trên và sử dụng phương pháp tổng trọng số để kết hợp thành một hàm mục tiêu duy nhât:
+minF=w1. Fuel+w2. CO2+w3.Time+w4.Risk
+Trong đó:
+ Fuel : mức tiêu thụ nhiên liệu sau khi chuẩn hóa.
+CO2 : lượng phát thải CO2 sau khi chuẩn hóa.
+Time : thời gian hành trình sau khi chuẩn hóa.
+Risk : mức độ rủi ro của tuyến sau khi chuẩn hóa.
+w1, w2,  w3, w4 : các trọng số thể hiện mức độ ưu tiên của từng tiêu chí, với:
+w1+ w2+ w3+ w4=1
+Vì các đại lượng Fuel, CO2, Time, Risk có đơn vị và quy mô khác nhai nên trước khi đưa vào hàm mục tiêu, các đại lượng này được chuẩn hóa về cùng một thang đo, chẳn hạn 0 đến 1. Điều này giúp tránh trường hợp một đại lượng có giá trị lớn chi phối những tiêu chí còn lại.
+Đối với Risk, hàm được thiết kế để phát hiện thời tiết có vượt ngưỡng khai thác an toàn của tàu, ví dụ như độ cao sóng đáng kể hoặc tốc độ gió vượt ngưỡng cho phép. Khi đó hàm phát hiện ngưỡng nguy hiểm, sau đó đưa ra giá trị hàm mục tiêu lớn hơn. Từ đó ít có khả năng được thuật toán lựa chọn.
+2. CÁC PHƯƠNG PHÁP TỐI ƯU VÀ ỨNG DỤNG VÀO BÀI TOÁN
+2.1. Crayfish Optimization Algorithm (COA)
+COA (Crayfish Optimization Algorithm) là một thuật toán tối ưu hóa meta-heuristic mới. Nó được xây dựng dựa trên việc mô phỏng hành vi sinh học của con tôm càng trong tự nhiên. Trong thuật toán, mỗi cá thể tôm càng đại diện cho một nghiệm tìm kiếm và được cập nhật vị trí nhằm tìm kiếm nghiệm tối ưu của bài toán.
+Mặc dù thuật toán COA đã được kiếm chứng qua nhiều bài toán tối ưu chuẩn và các bài toán kĩ thuật, nhưng bản thân nó cũng được chính nhóm chỉ ra điểm hạn chế quan trọng:
+Ở những giai đoạn đầu, độ đa dạng quần thể còn thấp
+Khả năng mở rộng phạm vi tìm kiếm còn hạn chế
+Chính vì hạn chế như vậy, nên nhóm không sử dụng COA gốc, mà tiếp tục cải tiến ở phần sau để nâng cao khả năng tìm kiếm toàn diện và gia tăng hiệu quả đáng kể cho bài toán hàng hải.
+Khởi tạo quần thể (Initialize the population)
+Trong COA, mỗi cá thể tôm càng (Crayfish) đại diện cho một nghiệm tìm kiếm của bài toán. Với bài toán có nhiều biến, vị trí của mỗi cá thể được biểu diễn bằng một vector gồm (dim) phần tử, trong đó (dim) là số biến cần tối ưu.
+Toàn bộ quần thể N cá thể tôm càng được biểu diễn dưới dạng ma trận vị trí CF: 
+CF=CF1,CF2,CF3,…,CFN=CF1,1⋯CF1,dim⋮⋱⋮CFN,1⋯CFN,dim
+Khi xác định được giới hạn của ub và lb, thuật toán bắt đầu khỏi tạo ngẫu nhiễn các cá thể ban đầu theo công thức sau:
+CFi,j=ubj+(ubj-lbj)×rand1
+Thiết lập tham số (Parameter settings)
+Trong COA, hoạt động của các cá thể tôm càng được mô phỏng dựa trên hai yếu tố chính là nhiệt độ (temp) và lượng thức ăn (p). Hai yếu tố này ảnh hưởng đến cách các cá thể di chuyển và tìm kiếm nghiệm trong không gian tối ưu, qua đó hỗ trợ quá trình tìm kiếm và khai thác nghiệm.
+Nhiệt độ môi trường (temp) được tạo ngẫu nhiên theo công thức:
+temp=15 ×rand+20°C
+Mức độ thức ăn p được tính theo phân bố Gaussian:
+p=C1 .  12πσexp(-temp-μ22σ2)
+Trong đó:
+μ=25 là nhiệt độ thích hợp nhất để tôm kiếm ăn
+σ=3, C1=0.2 là các hệ số điều chỉnh
+Tham số p quết định mức độ tích cực của cá thể trong quá trình tìm kiếm nghiệm, tức là ảnh hưởng trực tiếp đến khả năng khám phá nghiệm mới và khai thác nghiệm tốt
+Hành vi sinh học mô phỏng trong COA (Algorithmic bionic behavior)
+COA được mô phỏng dựa trên một số hành vi của tôm càng trong tự nhiên, như tránh nóng, cạnh tranh và kiếm ăn. Trong đó, nhiệt độ môi trường (temp) được sử dụng để xác định trạng thái hoạt động và cách cập nhật vị trí của các cá thể.
+Pha tránh nóng và cạnh tranh (temp > 30): Khi nhiệt độ vượt qua ngưỡng 30,COA mô phỏng việc tôm càng tìm nơi để tránh điều kiện nhiệt độ cao. Vị trí hang CFshade được tính từ giá trị trung bình của nghiệm tối ưu toàn cục hiện tịa và nghiệm tốt nhất của quần thể:
+CFshade= CFG+CFL2
+Sau khi xác định vị trí hang, COA sử đụng một số ngẫu nhiên để lựa chọn giữa hai cơ chế cập nhật, đó là tránh nóng và cạnh tranh. Cách lựa chọn này tạo ra sự thay đổi hướng di chuyển của các cá thể trong quá trình tìm kiếm.
+Pha tránh nóng (Summer escape phase) (rank < 0.5)
+Cá thể sẽ di chuyển về phía vị trí nơi tránh nóng, tức là tiến dần về vùng nghiệm tốt hơn. Vị trí cá thể ở lần lặp tiếp theo sẽ được cập nhật theo công thức:
+CFi,jt+1=CFi,jt+C2 .rand .(CFshade-CFi,jt)
+       Hệ số C2 thay đổi theo số vòng lặp: 
+C2=2- tT
+Khi t nhỏ thì C2 lớn: bước nhảy lớn làm tăng khả năng khám phá nghiệm mới.
+Khi t lớn thì C2 nhỏ: bước nhảy nhỏ làm tăng khả năng tinh chỉnh nghiệm tốt.
+⟹  Từ đó sẽ giúp thuật toán vừa tìm kiếm rộng vừa hội tụ về nghiệm tốt hơn. 
+Pha cạnh tranh (Competition phase) – (rand ≥ 0.5)
+Cá thể sẽ so sánh vị trí hiện tại với một cá thể ngẫu nhiên khác và được cập nhật theo công thức:
+CFi,jt+1=CFi,jt-CFz,jt+CFshade
+⟹  Mô phỏng sự cạnh tranh giành vị trí trú ẩn và tạo ra sự nhiễu có kiểm soát trong quá trình tìm kiếm, giúp tránh kẹt lại ở nghiệm xấu.
+Pha kiếm ăn (temp≤30): khi nhiệt độ thấp hơn ngưỡng 30, tôm càng sẽ rời hang để đi kiếm ăn, điều này tượng trưng cho quá trình khai thác nghiệm tốt trong tối ưu hóa. Vị trí thức ăn được xác định là:
+CFfood=CFG
+Chất lượng thức ăn: 
+Q=C3 .rand . fitnessifitnessfood
+Trường hợp 1: Q> C3+12  (Thức ăn lớn)
+Khi thức ăn lớn, lớn càng sẽ xé nhỏ thức ăn trước khi ăn. Trong thuật toán, vị trí của cá thể được cập nhật theo công thức:
+CFfood=CFfood×e-1Q
+CFi,jt+1=CFi,jt+CFfood. p. (cos2πrand-sin2πrand)
+Bằng cách này có thể giúp cá thể tinh chỉnh nghiệm quanh vùng được tối ưu hơn.
+Trường hợp 2: Q< C3+12 (Thức ăn nhỏ)
+Khi thức ăn nhỏ, tôm chỉ cần ăn trực tiếp và vị trí cá thể được cập nhật:
+CFi,jt+1=((CFi,jt-CFfood). (CFi,j. rand)). p
+Trường hợp này giúp cá thể di chuyển nhanh về phía nghiệm tốt, từ đó tăng tốc quá trình hội tụ.
+⟹  Thuật toán COA đã thành công mô phỏng được hành vi sinh học của loài tôm càng, giảm nguy cơ rơi vào tối ưu cục bộ, tăng khả năng hội tụ về nghiệm tối ưu toàn cục.
+word/footnotes.xml
+word/endnotes.xml
+word/header1.xml
+word/footer1.xml
+2
+word/header2.xml
+word/footer2.xml

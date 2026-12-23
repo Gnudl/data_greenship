@@ -1,0 +1,61 @@
+{
+  "timestamp_utc": "2026-11-04T13:01:30.869061+00:00",
+  "kind": "Kiểm chứng bổ sung cho báo cáo; tách biệt log pytest 33 tests",
+  "checks": [
+    {
+      "id": "T01",
+      "passed": true,
+      "details": "d(A,A)=0.0 NM"
+    },
+    {
+      "id": "T02",
+      "passed": true,
+      "details": "Chênh lệch đối xứng=0 NM"
+    },
+    {
+      "id": "T03",
+      "passed": true,
+      "details": "Hai đầu ngoài polygon giả lập; đoạn cắt polygon; feasible=False"
+    },
+    {
+      "id": "T04",
+      "passed": true,
+      "details": "{'distance_nm': 59.742951, 'duration_h': 5.974295, 'fuel_t': 1.194859, 'co2_t': 3.720791}"
+    },
+    {
+      "id": "T05",
+      "passed": true,
+      "details": "Nguồn giả lập thiếu thời tiết: feasible=False; fitness=None; swh=None"
+    },
+    {
+      "id": "T06",
+      "passed": true,
+      "details": "Fuel 2→4 t; CO2 6.228→12.456 t"
+    },
+    {
+      "id": "T07",
+      "passed": true,
+      "details": "Hai lần gọi với đầu vào như nhau cho từ điển giống nhau"
+    },
+    {
+      "id": "T08",
+      "passed": true,
+      "details": "Thời gian thuận/tĩnh/ngược=5.001987/5.974295/7.415814 h"
+    },
+    {
+      "id": "T09",
+      "passed": true,
+      "details": "SFOC=0, power=-1 kW, dòng ngược làm SOG<=0 đều bị loại"
+    },
+    {
+      "id": "T10",
+      "passed": true,
+      "details": "Distance 59.742951→119.480984 NM; thời gian và fuel tăng"
+    }
+  ],
+  "hand_calculation": {
+    "duration_h": 10.0,
+    "fuel_t": 2.0,
+    "co2_t": 6.228
+  }
+}
